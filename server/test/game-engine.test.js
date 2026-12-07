@@ -56,3 +56,57 @@ test("rejects phase resolution from non-host", () => {
   engine.startGame(room, host.id, []);
   assert.throws(() => engine.resolveNight(room, room.players[1].id), /Chỉ quản trò/);
 });
+
+test("wolf target is decided by majority rather than the last submitted action", () => {
+  const { room, host } = fillRoom(8);
+  engine.startGame(room, host.id, []);
+  const [wolfA, wolfB, targetA, targetB] = room.players;
+  room.roles = Object.fromEntries(room.players.map((p, i) => [p.id, i < 2 ? "wolf" : "villager"]));
+  room.nightActions = {
+    [wolfA.id]: { role: "wolf", targetPlayerId: targetA.id },
+    [wolfB.id]: { role: "wolf", targetPlayerId: targetA.id }
+  };
+  const result = engine.resolveNight(room, host.id);
+  assert.ok(result.deaths.includes(targetA.id));
+  assert.equal(targetA.alive, false);
+  assert.equal(targetB.alive, true);
+});
+
+test("witch save only cancels the wolf attack when the selected target matches", () => {
+  const { room, host } = fillRoom(8);
+  engine.startGame(room, host.id, ["witch"]);
+  const [wolf, witch, victim, other] = room.players;
+  room.roles = Object.fromEntries(room.players.map((p, i) => [p.id, i === 0 ? "wolf" : i === 1 ? "witch" : "villager"]));
+  room.nightActions = {
+    [wolf.id]: { role: "wolf", targetPlayerId: victim.id },
+    [witch.id]: { role: "witch", targetPlayerId: other.id, kind: "save" }
+  };
+  const result = engine.resolveNight(room, host.id);
+  assert.ok(result.deaths.includes(victim.id));
+  assert.equal(other.alive, true);
+});
+
+test("linked lovers die together when either is killed at night", () => {
+  const { room, host } = fillRoom(8);
+  engine.startGame(room, host.id, []);
+  const [wolf, loverA, loverB] = room.players;
+  room.roles = Object.fromEntries(room.players.map((p, i) => [p.id, i === 0 ? "wolf" : "villager"]));
+  room.linkedPlayers = [loverA.id, loverB.id];
+  room.nightActions = { [wolf.id]: { role: "wolf", targetPlayerId: loverA.id } };
+  const result = engine.resolveNight(room, host.id);
+  assert.ok(result.deaths.includes(loverA.id));
+  assert.ok(result.deaths.includes(loverB.id));
+  assert.equal(loverA.alive, false);
+  assert.equal(loverB.alive, false);
+});
+
+test("Cupid can only establish a pair during the first night", () => {
+  const { room, host } = fillRoom(8);
+  engine.startGame(room, host.id, ["cupid"]);
+  const cupid = room.players.find(p => room.roles[p.id] === "cupid");
+  const targets = room.players.filter(p => p.id !== cupid.id);
+  room.round = 2;
+  assert.throws(() => engine.submitNightAction(room, cupid.id, {
+    targetPlayerId: targets[0].id, secondTargetPlayerId: targets[1].id
+  }), /đêm đầu tiên/);
+});
