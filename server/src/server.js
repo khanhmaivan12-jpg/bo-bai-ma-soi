@@ -96,8 +96,18 @@ io.on("connection", socket => {
     try {
       const { session, room } = roomOf(socket);
       const result = engine.resolveNight(room, session.playerId);
+      for (const privateResult of (result.seerResults || [])) {
+        const seer = room.players.find(p => p.id === privateResult.playerId);
+        if (seer?.socketId) {
+          io.to(seer.socketId).emit("game:private-result", {
+            kind: "seer",
+            targetName: privateResult.targetName,
+            isWolf: privateResult.isWolf
+          });
+        }
+      }
       emitRoom(room);
-      io.to(room.code).emit("game:event", { message: "Đêm đã kết thúc. Chuyển sang ban ngày.", result });
+      io.to(room.code).emit("game:event", { message: "Đêm đã kết thúc. Chuyển sang ban ngày.", result: { deaths: result.deaths, win: result.win } });
     } catch (e) { safeError(socket, e); }
   });
   socket.on("game:vote", payload => {
