@@ -119,6 +119,7 @@ function submitNightAction(room, playerId, payload) {
   if (target.id === playerId && role !== "protector") throw new Error("Không thể tự chọn mục tiêu.");
   if (role === "wolf" && room.roles[targetId] === "wolf") throw new Error("Không thể tấn công đồng đội.");
   if (role === "cupid") {
+    if (room.round !== 1 || room.linkedPlayers.length) throw new Error("Thần Tình Yêu chỉ ghép đôi một lần vào đêm đầu tiên.");
     const secondId = String(payload?.secondTargetPlayerId || "");
     const second = requirePlayer(room, secondId);
     if (secondId === targetId || !second.alive) throw new Error("Chọn hai người còn sống và khác nhau.");
@@ -139,15 +140,28 @@ function resolveNight(room, playerId) {
   isHost(room, playerId);
   if (room.phase !== "night") throw new Error("Hiện không phải ban đêm.");
   const wolfActions = Object.values(room.nightActions).filter(a => a.role === "wolf");
+  const wolfVotes = {};
+  for (const action of wolfActions) wolfVotes[action.targetPlayerId] = (wolfVotes[action.targetPlayerId] || 0) + 1;
+  const wolfRanking = Object.entries(wolfVotes).sort((a, b) => b[1] - a[1]);
+  const wolfTarget = wolfRanking.length && (!wolfRanking[1] || wolfRanking[0][1] > wolfRanking[1][1]) ? wolfRanking[0][0] : null;
   const protection = new Set(Object.values(room.nightActions).filter(a => a.role === "protector").map(a => a.targetPlayerId));
   const seerActions = Object.entries(room.nightActions).filter(([, a]) => a.role === "seer").map(([playerId, action]) => ({ playerId, ...action }));
   const witchActions = Object.values(room.nightActions).filter(a => a.role === "witch");
   const deaths = new Set();
-  const wolfTarget = wolfActions.length ? wolfActions[wolfActions.length - 1].targetPlayerId : null;
   if (wolfTarget && !protection.has(wolfTarget)) deaths.add(wolfTarget);
   for (const a of witchActions) {
-    if (a.kind === "save" && wolfTarget) deaths.delete(wolfTarget);
+    if (a.kind === "save" && wolfTarget && a.targetPlayerId === wolfTarget) deaths.delete(wolfTarget);
     if (a.kind === "poison") deaths.add(a.targetPlayerId);
+  }
+  // Lovers share a fate: when one dies, the other dies as well.
+  let linkedDeath = true;
+  while (linkedDeath) {
+    linkedDeath = false;
+    if (room.linkedPlayers.length === 2) {
+      const [a, b] = room.linkedPlayers;
+      if (deaths.has(a) && !deaths.has(b)) { deaths.add(b); linkedDeath = true; }
+      if (deaths.has(b) && !deaths.has(a)) { deaths.add(a); linkedDeath = true; }
+    }
   }
   for (const id of deaths) {
     const p = room.players.find(x => x.id === id);
