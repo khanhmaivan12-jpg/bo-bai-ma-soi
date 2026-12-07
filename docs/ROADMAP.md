@@ -29,7 +29,13 @@ Build a standalone, testable game core with:
 - Add accessible focus states, keyboard support, reduced-motion support and readable contrast.
 
 ## Milestone 4 — Online multiplayer
-Static GitHub Pages cannot be the authoritative multiplayer server. Implement a backend with:
+- [x] Added a separate mobile client at `online.html`.
+- [x] Added a Socket.IO server MVP under `server/` with room creation/join, private role delivery, basic night actions and voting.
+- [x] Added a Render blueprint and a basic automated game-engine test suite.
+- [ ] Deploy the backend and set `CLIENT_ORIGIN` to the published frontend origin.
+- [ ] Integrate reconnect, host recovery, durable database storage, and complete security tests.
+
+Static GitHub Pages cannot be the authoritative multiplayer server. The MVP backend must be deployed separately and hardened with:
 - Room codes and QR join links.
 - Host/moderator and individual player sessions.
 - Server-authoritative phase transitions and role assignment.
@@ -47,7 +53,7 @@ Static GitHub Pages cannot be the authoritative multiplayer server. Implement a 
 
 ## Milestone 6 — Release gate
 Do not call the game production-ready until:
-- [ ] Complete game from creation through win and restart.
+- [ ] Complete game from creation through win and restart on the deployed online service.
 - [ ] Every role ability tested in isolation and in interacting combinations.
 - [ ] No duplicate or out-of-phase actions.
 - [ ] Tie votes and all configured win conditions behave correctly.
