@@ -110,3 +110,14 @@ test("Cupid can only establish a pair during the first night", () => {
     targetPlayerId: targets[0].id, secondTargetPlayerId: targets[1].id
   }), /đêm đầu tiên/);
 });
+
+test("public snapshots reveal roles only after the game ends", () => {
+  const { room, host } = fillRoom(8);
+  engine.startGame(room, host.id, []);
+  assert.equal(engine.publicRoom(room).revealedRoles, undefined);
+  room.status = "ended";
+  room.phase = "ended";
+  const snapshot = engine.publicRoom(room);
+  assert.equal(snapshot.revealedRoles.length, 8);
+  assert.ok(snapshot.revealedRoles.every(p => p.role && p.roleName));
+});
