@@ -24,6 +24,15 @@ footer{text-align:center;color:#7589a4;font-size:12px;padding:28px 14px 34px;let
 .note{background:#0c1728;border:1px solid #263b57;padding:13px 15px;border-radius:14px;color:#b9cbe0;font-size:13px;line-height:1.6;margin:20px 0}
 @media(max-width:520px){.wrap{padding:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cardbody{padding:11px}.name{font-size:16px}.desc,.ability{font-size:12px}.search{width:100%}.toolbar{align-items:stretch}}
 @media print{body{background:white;color:#111}.toolbar,.note,footer{display:none}.grid{grid-template-columns:repeat(3,1fr);gap:8px}.card{break-inside:avoid;background:white;color:#111;border:1px solid #aaa}.desc,.ability{color:#222}.art{aspect-ratio:4/4.4}}
+
+/* GAME SYSTEM */
+.game-console{margin:8px 0 26px;border:1px solid #2e4868;border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#10213b,#080f1d 75%);box-shadow:0 18px 40px #0005}
+.game-head{padding:18px;border-bottom:1px solid #263b57;background:radial-gradient(ellipse at 80% 0,#17416b88,transparent 60%)}
+.game-head h2{margin:0 0 6px;font-size:clamp(22px,5vw,32px)}.game-head p{margin:0;color:var(--muted);line-height:1.5}
+.game-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.game-tab,.action-btn{border:1px solid #355170;background:#101d31;color:var(--text);padding:10px 13px;border-radius:12px;font:inherit;font-weight:750;cursor:pointer}.game-tab.active,.action-btn.primary{background:#164366;border-color:var(--blue);box-shadow:0 0 16px #36baff1c}.action-btn:disabled{opacity:.4;cursor:not-allowed}
+.game-pane{padding:18px}.game-pane[hidden]{display:none!important}.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.game-field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}.game-field label,.field-label{font-size:13px;color:#bcd0e8;font-weight:750}.game-input,.game-textarea{width:100%;background:#081321;color:var(--text);border:1px solid #304968;border-radius:12px;padding:12px;font:inherit;outline:none}.game-textarea{min-height:138px;resize:vertical;line-height:1.5}.role-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 16px}.role-option{display:flex;align-items:center;gap:8px;border:1px solid #293f5c;background:#0a1526;padding:10px;border-radius:12px;font-size:13px}.role-option input{accent-color:#55c8ff;width:17px;height:17px}.game-hint{font-size:12px;line-height:1.55;color:#93a9c5;margin:8px 0 14px}.game-status{border:1px solid #2b4564;background:#0a1526;border-radius:14px;padding:14px;margin:10px 0}.game-status h3{margin:0 0 8px}.game-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.role-reveal{border:1px solid #4d7194;border-radius:18px;padding:22px 16px;text-align:center;background:radial-gradient(circle at 50% 0,#164c7b88,transparent 65%),#07111f;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center}.role-reveal .emoji{font-size:48px}.role-reveal h3{font-size:27px;margin:8px 0}.role-reveal p{color:#bdcde0;line-height:1.5;margin:0}.player-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.player-chip{border:1px solid #2a405d;background:#0a1526;padding:10px;border-radius:12px;font-size:13px}.player-chip.dead{opacity:.48;text-decoration:line-through;border-color:#713744}.player-chip .small{display:block;color:#90a8c3;margin-top:4px}.phase-badge{display:inline-block;border:1px solid #426383;border-radius:999px;padding:5px 10px;color:#9edcff;font-size:12px;font-weight:800;letter-spacing:.06em}.vote-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #233750}.vote-row select{flex:1;min-width:0}.game-footnote{color:#8ea3bd;font-size:12px;line-height:1.6;margin-top:16px}
+@media(max-width:520px){.game-pane{padding:13px}.game-grid{grid-template-columns:1fr}.role-options,.player-list{grid-template-columns:repeat(2,minmax(0,1fr))}.game-head{padding:15px}}
+
 </style>
 </head>
 <body>
@@ -33,6 +42,59 @@ footer{text-align:center;color:#7589a4;font-size:12px;padding:28px 14px 34px;let
   <p class="subtitle">Bộ bài fantasy chibi · Ánh trăng xanh · Viền vàng kim · Mỗi lá bài là một nhân vật riêng</p>
 </header>
 <main class="wrap">
+
+<section class="game-console" id="gameConsole">
+  <div class="game-head">
+    <h2>🌙 BÀN QUẢN TRÒ MA SÓI</h2>
+    <p>Thiết lập ván chơi, chia vai bí mật trên một điện thoại, theo dõi đêm–ngày, bỏ phiếu và trạng thái người chơi.</p>
+    <div class="game-tabs">
+      <button class="game-tab active" data-pane="setupPane">① Thiết lập</button>
+      <button class="game-tab" data-pane="revealPane">② Chia vai</button>
+      <button class="game-tab" data-pane="playPane">③ Điều hành ván</button>
+    </div>
+  </div>
+  <section class="game-pane" id="setupPane">
+    <div class="game-grid">
+      <div class="game-field"><label for="hostGameName">Tên ván chơi</label><input class="game-input" id="hostGameName" value="Đêm Trăng Bí Ẩn" maxlength="60"></div>
+      <div class="game-field"><label for="hostPlayerNames">Danh sách người chơi (mỗi dòng một tên)</label><textarea class="game-textarea" id="hostPlayerNames">Người chơi 1
+Người chơi 2
+Người chơi 3
+Người chơi 4
+Người chơi 5
+Người chơi 6
+Người chơi 7
+Người chơi 8</textarea></div>
+    </div>
+    <div class="field-label">Chọn vai đặc biệt (Ma Sói tự động cân bằng theo số người)</div>
+    <div class="role-options" id="roleOptions">
+      <label class="role-option"><input type="checkbox" value="seer" checked> 🔮 Tiên Tri</label>
+      <label class="role-option"><input type="checkbox" value="doctor" checked> 💚 Bảo Vệ</label>
+      <label class="role-option"><input type="checkbox" value="witch"> 🧪 Phù Thủy</label>
+      <label class="role-option"><input type="checkbox" value="hunter"> 🏹 Thợ Săn</label>
+      <label class="role-option"><input type="checkbox" value="cupid"> 💘 Thần Tình Yêu</label>
+      <label class="role-option"><input type="checkbox" value="littleGirl"> 🌙 Cô Bé</label>
+      <label class="role-option"><input type="checkbox" value="elder"> 🛡️ Già Làng</label>
+      <label class="role-option"><input type="checkbox" value="guard"> ✨ Người Gác Đêm</label>
+      <label class="role-option"><input type="checkbox" value="whiteWolf"> 🐺 Sói Trắng</label>
+      <label class="role-option"><input type="checkbox" value="alphaWolf"> 👑 Sói Đầu Đàn</label>
+    </div>
+    <p class="game-hint">Vai Ma Sói cơ bản sẽ được thêm tự động. Vai đặc biệt được chọn tối đa một lần; chỗ còn lại là Dân Làng. Luật vai có thể tùy chỉnh theo nhóm, quản trò cần công bố luật trước khi bắt đầu.</p>
+    <div class="game-actions"><button class="action-btn primary" id="createGameBtn">🎴 Tạo ván và xáo bài</button><button class="action-btn" id="randomNamesBtn">Tạo tên mẫu</button></div>
+    <div class="game-footnote">Bản hiện tại chạy trực tiếp trên trình duyệt của điện thoại; trạng thái ván chơi lưu trong phiên trang. Chưa đồng bộ giữa nhiều điện thoại.</div>
+  </section>
+  <section class="game-pane" id="revealPane" hidden>
+    <div class="game-status"><span class="phase-badge">CHIA VAI BÍ MẬT</span><h3 id="revealProgress">Chưa có ván chơi</h3><p class="game-hint">Đưa điện thoại lần lượt cho từng người. Chỉ người có tên trên màn hình được bấm xem vai; xem xong bấm che lại rồi chuyển máy.</p></div>
+    <div class="role-reveal" id="roleReveal"><div class="emoji">🃏</div><h3>Sẵn sàng chia bài?</h3><p>Tạo ván chơi trước để xáo và chia vai.</p></div>
+    <div class="game-actions"><button class="action-btn primary" id="showRoleBtn" disabled>👁 Xem vai của tôi</button><button class="action-btn" id="hideRoleBtn" disabled>🔒 Che vai & chuyển máy</button></div>
+  </section>
+  <section class="game-pane" id="playPane" hidden>
+    <div class="game-status"><span class="phase-badge" id="phaseBadge">CHƯA BẮT ĐẦU</span><h3 id="gameTitleDisplay">Chưa có ván chơi</h3><p id="roundDisplay" class="game-hint">Tạo ván trong mục Thiết lập.</p><div class="game-actions"><button class="action-btn primary" id="advancePhaseBtn" disabled>🌑 Bắt đầu đêm</button><button class="action-btn" id="resetGameBtn" disabled>↻ Chơi lại ván</button></div></div>
+    <div class="game-status"><h3>🗳️ Bỏ phiếu ban ngày</h3><p class="game-hint">Chọn người bị loại. Quản trò xác nhận kết quả; người đã bị loại không được chọn tiếp.</p><div class="game-field"><label for="voteTarget">Người bị loại</label><select class="game-input" id="voteTarget"><option value="">Chọn người chơi</option></select></div><div class="game-actions"><button class="action-btn primary" id="eliminateBtn" disabled>⚖️ Xác nhận loại</button><button class="action-btn" id="reviveBtn" disabled>↩️ Hoàn tác loại gần nhất</button></div></div>
+    <div class="game-status"><h3>👥 Trạng thái người chơi</h3><div class="player-list" id="playerStatus"><div class="game-hint">Chưa có người chơi.</div></div></div>
+    <div class="game-status"><h3>📜 Nhật ký ván chơi</h3><div id="gameLog" class="game-hint">Nhật ký sẽ xuất hiện tại đây.</div></div>
+  </section>
+</section>
+
   <div class="toolbar">
     <div class="filters" aria-label="Lọc phe">
       <button class="filter active" data-filter="all">Tất cả</button>
@@ -81,6 +143,87 @@ const filters=[...document.querySelectorAll('.filter')], cards=[...document.quer
 let active='all';
 function update(){let q=search.value.trim().toLocaleLowerCase('vi'), visible=0;cards.forEach(c=>{let ok=(active==='all'||c.dataset.faction===active)&&c.dataset.name.includes(q);c.hidden=!ok;if(ok)visible++});count.textContent=`Hiển thị ${visible}/${cards.length} lá bài`;}
 filters.forEach(b=>b.addEventListener('click',()=>{active=b.dataset.filter;filters.forEach(x=>x.classList.toggle('active',x===b));update()}));search.addEventListener('input',update);update();
+
+/* Local single-device Werewolf game manager */
+(()=>{
+const $=id=>document.getElementById(id);
+const tabs=[...document.querySelectorAll('.game-tab')], panes=['setupPane','revealPane','playPane'];
+let game=null, revealIndex=0, roleVisible=false, lastEliminated=null;
+const roleInfo={
+wolf:{name:'Ma Sói',emoji:'🐺',faction:'Phe Ma Sói',desc:'Mỗi đêm cùng phe Ma Sói chọn một người để tấn công.'},
+alphaWolf:{name:'Sói Đầu Đàn',emoji:'🐺',faction:'Phe Ma Sói',desc:'Vai sói đặc biệt. Quản trò áp dụng năng lực theo luật đã thống nhất.'},
+whiteWolf:{name:'Sói Trắng',emoji:'🌕',faction:'Phe Ma Sói / biến thể',desc:'Vai biến thể; năng lực tùy theo phiên bản luật mà nhóm chọn.'},
+seer:{name:'Tiên Tri',emoji:'🔮',faction:'Phe Dân Làng',desc:'Mỗi đêm chọn một người để quản trò xác nhận phe theo luật đã thống nhất.'},
+doctor:{name:'Bảo Vệ',emoji:'🛡️',faction:'Phe Dân Làng',desc:'Mỗi đêm chọn một người để bảo vệ khỏi đòn tấn công theo luật bàn chơi.'},
+witch:{name:'Phù Thủy',emoji:'🧪',faction:'Phe Dân Làng',desc:'Có thể dùng bình cứu hoặc độc nếu nhóm áp dụng luật Phù Thủy.'},
+hunter:{name:'Thợ Săn',emoji:'🏹',faction:'Phe Dân Làng',desc:'Khi bị loại, có thể kéo theo một người nếu luật bàn chơi cho phép.'},
+cupid:{name:'Thần Tình Yêu',emoji:'💘',faction:'Vai đặc biệt',desc:'Chọn hai người thành đôi tình yêu theo luật nhóm; điều kiện thắng có thể thay đổi.'},
+littleGirl:{name:'Cô Bé',emoji:'🌙',faction:'Phe Dân Làng',desc:'Vai quan sát ban đêm theo luật phiên bản mà quản trò công bố.'},
+elder:{name:'Già Làng',emoji:'🛡️',faction:'Phe Dân Làng',desc:'Vai đặc biệt; số lần chịu đòn hoặc hiệu ứng tùy luật bàn chơi.'},
+guard:{name:'Người Gác Đêm',emoji:'✨',faction:'Phe Dân Làng',desc:'Vai bảo hộ bổ sung; quản trò cần thống nhất mục tiêu và giới hạn trước ván.'},
+villager:{name:'Dân Làng',emoji:'🏡',faction:'Phe Dân Làng',desc:'Thảo luận, phân tích và bỏ phiếu để tìm ra Ma Sói.'}
+};
+function setPane(id){tabs.forEach(t=>t.classList.toggle('active',t.dataset.pane===id));panes.forEach(p=>$(p).hidden=p!==id)}
+tabs.forEach(t=>t.addEventListener('click',()=>setPane(t.dataset.pane)));
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function names(){return $('hostPlayerNames').value.split(/\n|,/).map(x=>x.trim()).filter(Boolean).filter((x,i,a)=>a.findIndex(y=>y.toLocaleLowerCase('vi')===x.toLocaleLowerCase('vi'))===i)}
+function buildDeck(n){
+ const wolfCount=Math.max(1,Math.floor(n/4));
+ let deck=Array.from({length:wolfCount},()=> 'wolf');
+ const selected=[...document.querySelectorAll('#roleOptions input:checked')].map(x=>x.value);
+ selected.forEach(k=>{if(k==='alphaWolf'||k==='whiteWolf'){if(deck.filter(x=>x==='wolf').length<n-2)deck.push(k)}else deck.push(k)});
+ if(deck.length>n){return {error:'Bạn chọn quá nhiều vai ('+deck.length+') so với '+n+' người. Hãy bỏ bớt vai đặc biệt.'}}
+ while(deck.length<n)deck.push('villager');
+ return {deck:shuffle(deck),wolfCount};
+}
+function createGame(){
+ const ns=names(); if(ns.length<5){alert('Cần ít nhất 5 người chơi để tạo ván.');return}
+ const built=buildDeck(ns.length);if(built.error){alert(built.error);return}
+ game={title:$('hostGameName').value.trim()||'Ván Ma Sói',players:shuffle(ns.map((name,i)=>({id:i,name,role:built.deck[i],alive:true}))),phase:'ready',round:0,log:[],wolfCount:built.wolfCount};
+ revealIndex=0;roleVisible=false;lastEliminated=null;
+ log('Đã tạo ván với '+ns.length+' người chơi và '+built.wolfCount+' Ma Sói.');
+ $('showRoleBtn').disabled=false;$('hideRoleBtn').disabled=true;$('advancePhaseBtn').disabled=false;$('resetGameBtn').disabled=false;$('eliminateBtn').disabled=false;
+ updateReveal();renderGame();setPane('revealPane');
+}
+function log(msg){if(!game)return;game.log.unshift(msg);renderLog()}
+function updateReveal(){
+ if(!game)return;
+ const p=game.players[revealIndex];
+ $('revealProgress').textContent='Người chơi '+(revealIndex+1)+'/'+game.players.length+' · '+p.name;
+ $('roleReveal').innerHTML=roleVisible?'<div class="emoji">'+roleInfo[p.role].emoji+'</div><h3>'+roleInfo[p.role].name+'</h3><p>'+roleInfo[p.role].faction+'<br>'+roleInfo[p.role].desc+'</p>':'<div class="emoji">🔐</div><h3>'+p.name+'</h3><p>Bấm “Xem vai của tôi”. Đảm bảo người khác không nhìn màn hình.</p>';
+ $('showRoleBtn').disabled=roleVisible;$('hideRoleBtn').disabled=!roleVisible;
+}
+function renderGame(){
+ if(!game)return;
+ $('gameTitleDisplay').textContent=game.title;
+ $('phaseBadge').textContent=game.phase==='ready'?'SẴN SÀNG':game.phase==='night'?'ĐÊM '+game.round:game.phase==='day'?'NGÀY '+game.round:'KẾT THÚC';
+ $('roundDisplay').textContent=game.phase==='ready'?'Chia vai xong. Bấm “Bắt đầu đêm” để bắt đầu.':game.phase==='night'?'Quản trò điều hành lượt kỹ năng ban đêm bên ngoài hệ thống, sau đó chuyển sang ban ngày.':game.phase==='day'?'Thảo luận và bỏ phiếu. Sau khi xử lý kết quả, chuyển sang đêm tiếp theo.':'Ván chơi đã kết thúc.';
+ $('advancePhaseBtn').textContent=game.phase==='ready'?'🌑 Bắt đầu đêm':game.phase==='night'?'☀️ Chuyển sang ban ngày':game.phase==='day'?'🌑 Sang đêm tiếp theo':'Ván đã kết thúc';
+ $('advancePhaseBtn').disabled=game.phase==='ended';
+ $('playerStatus').innerHTML=game.players.map(p=>'<div class="player-chip '+(!p.alive?'dead':'')+'">'+(p.alive?'🟢':'⚫')+' '+escapeHtml(p.name)+'<span class="small">'+(p.alive?'Còn trong ván':'Đã bị loại')+'</span></div>').join('');
+ const sel=$('voteTarget'),old=sel.value;sel.innerHTML='<option value="">Chọn người chơi</option>'+game.players.filter(p=>p.alive).map(p=>'<option value="'+p.id+'">'+escapeHtml(p.name)+'</option>').join('');if([...sel.options].some(o=>o.value===old))sel.value=old;
+ $('reviveBtn').disabled=!lastEliminated;
+ checkWin();
+ renderLog();
+}
+function renderLog(){$('gameLog').innerHTML=game&&game.log.length?game.log.map(x=>'<div>• '+escapeHtml(x)+'</div>').join(''):'Nhật ký sẽ xuất hiện tại đây.'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function checkWin(){
+ if(!game||game.phase==='ended')return;
+ const alive=game.players.filter(p=>p.alive),wolves=alive.filter(p=>['wolf','alphaWolf','whiteWolf'].includes(p.role)).length,others=alive.length-wolves;
+ if(wolves===0){game.phase='ended';log('KẾT THÚC: Phe Dân Làng chiến thắng!');$('advancePhaseBtn').disabled=true;$('phaseBadge').textContent='DÂN LÀNG CHIẾN THẮNG'}
+ else if(wolves>=others){game.phase='ended';log('KẾT THÚC: Phe Ma Sói chiến thắng!');$('advancePhaseBtn').disabled=true;$('phaseBadge').textContent='MA SÓI CHIẾN THẮNG'}
+}
+$('createGameBtn').addEventListener('click',createGame);
+$('randomNamesBtn').addEventListener('click',()=>{$('hostPlayerNames').value=Array.from({length:8},(_,i)=>'Người chơi '+(i+1)).join('\n')});
+$('showRoleBtn').addEventListener('click',()=>{if(!game)return;roleVisible=true;updateReveal()});
+$('hideRoleBtn').addEventListener('click',()=>{if(!game)return;roleVisible=false;revealIndex++;if(revealIndex>=game.players.length){revealIndex=0;log('Đã hoàn tất chia vai bí mật cho tất cả người chơi.');setPane('playPane')}updateReveal()});
+$('advancePhaseBtn').addEventListener('click',()=>{if(!game)return;if(game.phase==='ready'){game.phase='night';game.round=1;log('Bắt đầu đêm 1. Quản trò lần lượt gọi các vai thức dậy.')}else if(game.phase==='night'){game.phase='day';log('Bắt đầu ngày '+game.round+'. Mời mọi người thảo luận và bỏ phiếu.')}else if(game.phase==='day'){game.phase='night';game.round++;log('Bắt đầu đêm '+game.round+'. Quản trò điều hành kỹ năng ban đêm.')}renderGame()});
+$('eliminateBtn').addEventListener('click',()=>{if(!game)return;const id=Number($('voteTarget').value),p=game.players.find(x=>x.id===id);if(!p||!p.alive){alert('Hãy chọn người chơi còn sống.');return}if(!confirm('Xác nhận loại '+p.name+' khỏi ván?'))return;p.alive=false;lastEliminated={id:p.id,phase:game.phase};log(p.name+' đã bị loại khỏi ván. Vai trò được công bố theo luật bàn chơi.');$('voteTarget').value='';renderGame()});
+$('reviveBtn').addEventListener('click',()=>{if(!game||!lastEliminated)return;const p=game.players.find(x=>x.id===lastEliminated.id);if(p){p.alive=true;log('Đã hoàn tác việc loại '+p.name+'.')}lastEliminated=null;renderGame()});
+$('resetGameBtn').addEventListener('click',()=>{if(!game)return;if(!confirm('Xáo lại và chia vai mới cho cùng danh sách người chơi?'))return;$('createGameBtn').click()});
+})();
+
 </script>
 </body>
 </html>
