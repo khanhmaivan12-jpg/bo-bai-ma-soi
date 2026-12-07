@@ -37,7 +37,9 @@ test("rejects illegal night target and accepts a valid wolf action", () => {
   engine.startGame(room, host.id, []);
   const wolf = room.players.find(p => room.roles[p.id] === "wolf");
   const victim = room.players.find(p => p.id !== wolf.id && room.roles[p.id] !== "wolf");
-  assert.throws(() => engine.submitNightAction(room, wolf.id, { targetPlayerId: wolf.id }), /đồng đội/);
+  const teammate = room.players.find(p => p.id !== wolf.id && room.roles[p.id] === "wolf");
+  assert.ok(teammate);
+  assert.throws(() => engine.submitNightAction(room, wolf.id, { targetPlayerId: teammate.id }), /đồng đội/);
   assert.deepEqual(engine.submitNightAction(room, wolf.id, { targetPlayerId: victim.id }), { accepted: true, resolved: false });
 });
 
