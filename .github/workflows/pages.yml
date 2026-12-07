@@ -25,14 +25,18 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import re
-          html = Path("index.html").read_text(encoding="utf-8")
-          scripts = re.findall(r"<script[^>]*>(.*?)</script>", html, flags=re.S|re.I)
-          if not scripts:
-              raise SystemExit("No inline JavaScript found")
-          Path("/tmp/ma-soi-inline.js").write_text("\n".join(scripts), encoding="utf-8")
-          print(f"Extracted {len(scripts)} inline script block(s)")
+          for page in ["index.html", "online.html"]:
+              html = Path(page).read_text(encoding="utf-8")
+              scripts = re.findall(r"<script[^>]*>(.*?)</script>", html, flags=re.S|re.I)
+              inline = [script for script in scripts if script.strip()]
+              if not inline:
+                  raise SystemExit(f"No inline JavaScript found in {page}")
+              target = Path("/tmp") / (page.replace(".html", "-inline.js"))
+              target.write_text("\n".join(inline), encoding="utf-8")
+              print(f"Extracted {len(inline)} inline script block(s) from {page}")
           PY
-          node --check /tmp/ma-soi-inline.js
+          node --check /tmp/index-inline.js
+          node --check /tmp/online-inline.js
       - name: Check required experience components
         run: |
           python3 - <<'PY'
@@ -46,6 +50,7 @@ jobs:
               'function restoreLocalGame()',
               'id="roleReveal"',
               'id="advancePhaseBtn"',
+              'href="online.html"',
           ]
           missing = [item for item in required if item not in html]
           if missing:
