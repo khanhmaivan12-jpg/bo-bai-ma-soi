@@ -283,8 +283,7 @@ restoreLocalGame();
 })();
 
 </script>
-
-
+<script>
 /* Intro, accessibility and Vietnamese voice-led director */
 (()=> {
  const intro=document.getElementById('cinematicIntro'), skip=document.getElementById('skipIntroBtn');
@@ -333,6 +332,7 @@ restoreLocalGame();
  document.getElementById('advancePhaseBtn')?.addEventListener('click',()=>setTimeout(()=>{if(($('phaseBadge')?.textContent||'').includes('ĐÊM')){steps=makeNightScript();stepIndex=0;showStep(true)}else if(($('phaseBadge')?.textContent||'').includes('NGÀY')){steps=makeDayScript();stepIndex=0;showStep(true)}},50));
  document.getElementById('createGameBtn')?.addEventListener('click',()=>setTimeout(()=>{steps=[];stepIndex=0;state.textContent='SẴN SÀNG';script.textContent='Ván đã được tạo. Sau khi chia vai, chuyển sang Điều hành ván và bấm “Bắt đầu đêm” để chạy lời dẫn.';progress.style.width='0%';next.disabled=true},100));
 })();
+</script>
 
 </body>
 </html>
