@@ -181,6 +181,26 @@ let active='all';
 function update(){let q=search.value.trim().toLocaleLowerCase('vi'), visible=0;cards.forEach(c=>{let ok=(active==='all'||c.dataset.faction===active)&&c.dataset.name.includes(q);c.hidden=!ok;if(ok)visible++});count.textContent=`Hiển thị ${visible}/${cards.length} lá bài`;}
 filters.forEach(b=>b.addEventListener('click',()=>{active=b.dataset.filter;filters.forEach(x=>x.classList.toggle('active',x===b));update()}));search.addEventListener('input',update);update();
 
+
+function saveLocalGame(){
+ try{
+  if(!game){localStorage.removeItem('ma-soi-local-game-v1');return}
+  const safe={version:1,title:game.title,players:game.players,phase:game.phase,round:game.round,log:game.log,wolfCount:game.wolfCount,revealIndex:revealIndex};
+  localStorage.setItem('ma-soi-local-game-v1',JSON.stringify(safe));
+ }catch(e){console.warn('Không thể lưu ván trên thiết bị này:',e)}
+}
+function restoreLocalGame(){
+ try{
+  const raw=localStorage.getItem('ma-soi-local-game-v1');if(!raw)return;
+  const saved=JSON.parse(raw);
+  if(!saved||saved.version!==1||!Array.isArray(saved.players)||saved.players.length<5)return;
+  game={title:String(saved.title||'Ván Ma Sói'),players:saved.players,phase:saved.phase||'ready',round:Number(saved.round)||0,log:Array.isArray(saved.log)?saved.log:[],wolfCount:Number(saved.wolfCount)||1};
+  revealIndex=Math.max(0,Math.min(Number(saved.revealIndex)||0,game.players.length-1));roleVisible=false;lastEliminated=null;
+  $('showRoleBtn').disabled=false;$('hideRoleBtn').disabled=true;$('advancePhaseBtn').disabled=false;$('resetGameBtn').disabled=false;$('eliminateBtn').disabled=false;
+  updateReveal();renderGame();setPane(game.phase==='ready'?'revealPane':'playPane');
+  if($('directorScript'))$('directorScript').textContent='Đã khôi phục ván chơi trên thiết bị này. Kiểm tra lại trạng thái người chơi trước khi tiếp tục.';
+ }catch(e){console.warn('Không thể khôi phục ván đã lưu:',e)}
+}
 /* Local single-device Werewolf game manager */
 (()=>{
 const $=id=>document.getElementById(id);
@@ -220,9 +240,9 @@ function createGame(){
  revealIndex=0;roleVisible=false;lastEliminated=null;
  log('Đã tạo ván với '+ns.length+' người chơi và '+built.wolfCount+' Ma Sói.');
  $('showRoleBtn').disabled=false;$('hideRoleBtn').disabled=true;$('advancePhaseBtn').disabled=false;$('resetGameBtn').disabled=false;$('eliminateBtn').disabled=false;
- updateReveal();renderGame();setPane('revealPane');
+ updateReveal();renderGame();setPane('revealPane');saveLocalGame();
 }
-function log(msg){if(!game)return;game.log.unshift(msg);renderLog()}
+function log(msg){if(!game)return;game.log.unshift(msg);renderLog();saveLocalGame()}
 function updateReveal(){
  if(!game)return;
  const p=game.players[revealIndex];
@@ -254,11 +274,12 @@ function checkWin(){
 $('createGameBtn').addEventListener('click',createGame);
 $('randomNamesBtn').addEventListener('click',()=>{$('hostPlayerNames').value=Array.from({length:8},(_,i)=>'Người chơi '+(i+1)).join('\n')});
 $('showRoleBtn').addEventListener('click',()=>{if(!game)return;roleVisible=true;updateReveal()});
-$('hideRoleBtn').addEventListener('click',()=>{if(!game)return;roleVisible=false;revealIndex++;if(revealIndex>=game.players.length){revealIndex=0;log('Đã hoàn tất chia vai bí mật cho tất cả người chơi.');setPane('playPane')}updateReveal()});
+$('hideRoleBtn').addEventListener('click',()=>{if(!game)return;roleVisible=false;revealIndex++;if(revealIndex>=game.players.length){revealIndex=0;log('Đã hoàn tất chia vai bí mật cho tất cả người chơi.');setPane('playPane')}updateReveal();saveLocalGame()});
 $('advancePhaseBtn').addEventListener('click',()=>{if(!game)return;if(game.phase==='ready'){game.phase='night';game.round=1;log('Bắt đầu đêm 1. Quản trò lần lượt gọi các vai thức dậy.')}else if(game.phase==='night'){game.phase='day';log('Bắt đầu ngày '+game.round+'. Mời mọi người thảo luận và bỏ phiếu.')}else if(game.phase==='day'){game.phase='night';game.round++;log('Bắt đầu đêm '+game.round+'. Quản trò điều hành kỹ năng ban đêm.')}renderGame()});
 $('eliminateBtn').addEventListener('click',()=>{if(!game)return;const id=Number($('voteTarget').value),p=game.players.find(x=>x.id===id);if(!p||!p.alive){alert('Hãy chọn người chơi còn sống.');return}if(!confirm('Xác nhận loại '+p.name+' khỏi ván?'))return;p.alive=false;lastEliminated={id:p.id,phase:game.phase};log(p.name+' đã bị loại khỏi ván. Vai trò được công bố theo luật bàn chơi.');$('voteTarget').value='';renderGame()});
-$('reviveBtn').addEventListener('click',()=>{if(!game||!lastEliminated)return;const p=game.players.find(x=>x.id===lastEliminated.id);if(p){p.alive=true;log('Đã hoàn tác việc loại '+p.name+'.')}lastEliminated=null;renderGame()});
+$('reviveBtn').addEventListener('click',()=>{if(!game||!lastEliminated)return;const p=game.players.find(x=>x.id===lastEliminated.id);if(p){p.alive=true;log('Đã hoàn tác việc loại '+p.name+'.')}lastEliminated=null;renderGame();saveLocalGame()});
 $('resetGameBtn').addEventListener('click',()=>{if(!game)return;if(!confirm('Xáo lại và chia vai mới cho cùng danh sách người chơi?'))return;$('createGameBtn').click()});
+restoreLocalGame();
 })();
 
 </script>
