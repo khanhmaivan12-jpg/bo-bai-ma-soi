@@ -116,6 +116,15 @@ Người chơi 8</textarea></div>
     <div class="game-actions"><button class="action-btn primary" id="showRoleBtn" disabled>👁 Xem vai của tôi</button><button class="action-btn" id="hideRoleBtn" disabled>🔒 Che vai & chuyển máy</button></div>
   </section>
   <section class="game-pane" id="playPane" hidden>
+
+<div id="directorPanel" aria-live="polite">
+ <div class="director-top"><div class="director-title">🎙️ ĐẠO DIỄN VÁN CHƠI</div><div class="director-state" id="directorState">SẴN SÀNG</div></div>
+ <div class="director-script" id="directorScript">Tạo ván, chia vai và bấm “Bắt đầu đêm”. Hệ thống sẽ đọc lời dẫn tiếng Việt theo từng bước; quản trò hỗ trợ xác nhận tình huống và kết quả kỹ năng.</div>
+ <div class="director-progress"><span id="directorProgress"></span></div>
+ <div class="director-options"><button class="primary" id="directorStartBtn">▶ Bắt đầu lời dẫn</button><button id="directorNextBtn" disabled>Tiếp lời dẫn →</button><button id="directorRepeatBtn">↻ Đọc lại</button><button id="directorStopBtn">■ Dừng giọng đọc</button><button id="directorMuteBtn">🔊 Giọng đọc: bật</button></div>
+ <div class="director-note">Giọng đọc dùng Vietnamese speech synthesis có sẵn trên thiết bị/trình duyệt. Chất lượng giọng phụ thuộc Android/browser. Phiên bản này dẫn nhịp và nhắc vai; việc chọn mục tiêu, xác nhận kỹ năng và xử lý luật đặc biệt vẫn cần quản trò xác nhận. Chưa có máy chủ đồng bộ nhiều điện thoại.</div>
+</div>
+
     <div class="game-status"><span class="phase-badge" id="phaseBadge">CHƯA BẮT ĐẦU</span><h3 id="gameTitleDisplay">Chưa có ván chơi</h3><p id="roundDisplay" class="game-hint">Tạo ván trong mục Thiết lập.</p><div class="game-actions"><button class="action-btn primary" id="advancePhaseBtn" disabled>🌑 Bắt đầu đêm</button><button class="action-btn" id="resetGameBtn" disabled>↻ Chơi lại ván</button></div></div>
     <div class="game-status"><h3>🗳️ Bỏ phiếu ban ngày</h3><p class="game-hint">Chọn người bị loại. Quản trò xác nhận kết quả; người đã bị loại không được chọn tiếp.</p><div class="game-field"><label for="voteTarget">Người bị loại</label><select class="game-input" id="voteTarget"><option value="">Chọn người chơi</option></select></div><div class="game-actions"><button class="action-btn primary" id="eliminateBtn" disabled>⚖️ Xác nhận loại</button><button class="action-btn" id="reviveBtn" disabled>↩️ Hoàn tác loại gần nhất</button></div></div>
     <div class="game-status"><h3>👥 Trạng thái người chơi</h3><div class="player-list" id="playerStatus"><div class="game-hint">Chưa có người chơi.</div></div></div>
