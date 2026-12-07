@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07101f">
+<title>Ma Sói Online | Experience Hub</title>
+<style>
+:root{color-scheme:dark;--bg:#060b16;--panel:#0e1728;--line:#2e4868;--gold:#e7bd67;--blue:#55c8ff;--text:#edf5ff;--muted:#9db0c9;--red:#ff6577;--green:#8fe0bd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#163b6a 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}header{padding:22px 16px;text-align:center;border-bottom:1px solid #233650}header small{color:var(--blue);font-weight:800;letter-spacing:.18em}h1{font-size:clamp(30px,7vw,48px);margin:8px 0}main{max-width:900px;padding:14px;margin:auto}.panel{border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;background:linear-gradient(145deg,#10213b,#080f1d 75%)}h2{font-size:19px;margin:0 0 10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:13px;color:#bcd0e8;font-weight:700}input,select{width:100%;padding:12px;border:1px solid #304968;border-radius:11px;background:#081321;color:var(--text);font:inherit}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}button,.linkbtn{border:1px solid #355170;background:#101d31;color:var(--text);padding:10px 13px;border-radius:11px;font:inherit;font-weight:750;cursor:pointer;text-decoration:none}button.primary{background:#164366;border-color:var(--blue)}button:disabled{opacity:.45;cursor:not-allowed}.status{color:var(--muted);font-size:13px}.badge{display:inline-block;border:1px solid #426383;border-radius:99px;padding:4px 9px;color:#9edcff;font-size:12px;font-weight:800}.players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.player{padding:10px;border:1px solid #2a405d;border-radius:10px;background:#0a1526}.rolebox{padding:18px;border:1px solid #52799e;border-radius:14px;text-align:center;background:radial-gradient(circle at 50% 0,#164c7b88,transparent 65%),#07111f}.rolebox strong{display:block;font-size:26px;color:var(--gold)}.rolebox span{color:#bcd0e8}.hidden{display:none!important}.log{max-height:220px;overflow:auto;color:#bcd0e8;font-size:13px}.error{color:#ff9eaa}.success{color:var(--green)}.note{font-size:12px;color:var(--muted);line-height:1.6}@media(max-width:560px){.grid{grid-template-columns:1fr}.players{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:13px}}
+</style>
+</head>
+<body>
+<header><small>WEREWOLF EXPERIENCE HUB</small><h1>🌙 MA SÓI ONLINE</h1><div class="status">Mỗi người chơi bằng điện thoại riêng · Phòng trực tuyến</div></header>
+<main>
+<section class="panel">
+<h2>1. Kết nối máy chủ</h2>
+<div class="field"><label for="serverUrl">Địa chỉ máy chủ realtime</label><input id="serverUrl" placeholder="https://ten-dich-vu-cua-ban.onrender.com"></div>
+<div class="field"><label for="playerName">Tên hiển thị</label><input id="playerName" maxlength="24" placeholder="Nhập tên của bạn"></div>
+<div class="field"><label for="roomTitle">Tên phòng (khi tạo phòng)</label><input id="roomTitle" maxlength="60" value="Đêm Trăng Bí Ẩn"></div>
+<div class="actions"><button class="primary" id="connectBtn">Kết nối máy chủ</button><button id="createBtn" disabled>Tạo phòng mới</button></div>
+<div class="grid"><div class="field"><label for="roomCode">Mã phòng</label><input id="roomCode" maxlength="6" placeholder="VD: AB12CD" autocapitalize="characters"></div><div class="field"><label>&nbsp;</label><button id="joinBtn" disabled>Tham gia phòng</button></div></div>
+<div id="connectionStatus" class="status">Chưa kết nối.</div>
+</section>
+<section class="panel hidden" id="roomPanel">
+<div class="grid"><div><h2>2. Phòng chơi</h2><div class="status">Mã phòng để mời bạn bè</div><strong id="roomCodeDisplay" style="font-size:30px;letter-spacing:.16em;color:var(--gold)">------</strong></div><div><span id="phaseBadge" class="badge">PHÒNG CHỜ</span><p id="roomTitleDisplay" class="status"></p></div></div>
+<h3>Người chơi</h3><div id="players" class="players"></div>
+<div class="field"><label>Vai đặc biệt trong ván</label>
+<div class="grid">
+<label><input type="checkbox" class="roleChoice" value="seer" checked> Tiên Tri</label>
+<label><input type="checkbox" class="roleChoice" value="protector" checked> Bảo Vệ</label>
+<label><input type="checkbox" class="roleChoice" value="witch"> Phù Thủy</label>
+<label><input type="checkbox" class="roleChoice" value="hunter"> Thợ Săn</label>
+<label><input type="checkbox" class="roleChoice" value="cupid"> Thần Tình Yêu</label>
+</div></div>
+<div class="actions"><button class="primary" id="startGameBtn" disabled>Bắt đầu và chia vai</button><button id="resolveNightBtn" disabled>Kết thúc đêm</button><button id="resolveVoteBtn" disabled>Chốt bỏ phiếu</button></div>
+</section>
+<section class="panel hidden" id="myRolePanel"><h2>Vai bí mật của bạn</h2><div class="rolebox"><strong id="myRoleName">Chưa được chia vai</strong><span id="myRoleHint">Vai này chỉ hiển thị trên thiết bị của bạn.</span></div><p class="note">Không chia sẻ ảnh chụp màn hình vai trò. Hệ thống không đưa vai bí mật vào bảng người chơi công khai.</p></section>
+<section class="panel hidden" id="actionPanel"><h2>3. Hành động của bạn</h2><div class="field"><label for="targetPlayer">Chọn mục tiêu</label><select id="targetPlayer"><option value="">Chọn người chơi còn sống</option></select></div><div class="field hidden" id="secondTargetWrap"><label for="secondTarget">Mục tiêu thứ hai (Thần Tình Yêu)</label><select id="secondTarget"><option value="">Chọn người thứ hai</option></select></div><div class="field hidden" id="witchKindWrap"><label for="witchKind">Năng lực Phù Thủy</label><select id="witchKind"><option value="save">Cứu mục tiêu bị Sói tấn công (luật MVP)</option><option value="poison">Đầu độc mục tiêu</option><option value="skip">Không dùng bình</option></select></div><div class="actions"><button class="primary" id="submitActionBtn">Gửi hành động đêm</button><button class="primary hidden" id="submitVoteBtn">Gửi phiếu bầu</button></div><div id="actionStatus" class="status"></div></section>
+<section class="panel"><h2>Nhật ký công khai</h2><div id="eventLog" class="log">Sự kiện phòng sẽ xuất hiện tại đây.</div></section>
+<section class="panel"><h2>Giới hạn bản online MVP</h2><p class="note">Phiên bản này kết nối máy chủ realtime khi máy chủ đã được triển khai. Server hiện giữ phòng trong bộ nhớ, hỗ trợ bộ luật cổ điển rút gọn và chưa có khôi phục phiên đầy đủ. Không sử dụng cho ván có tính cạnh tranh cao trước khi hoàn thiện xác thực, lưu trữ bền vững, reconnect và kiểm thử bảo mật.</p><a class="linkbtn" href="index.html">← Trở về bộ bài và chế độ một thiết bị</a></section>
+</main>
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+<script>
+(()=> {
+const $=id=>document.getElementById(id);let socket=null,room=null,playerId=null,myRole=null,isHost=false;
+const status=(msg,kind='')=>{$('connectionStatus').textContent=msg;$('connectionStatus').className='status '+kind};
+function log(msg){const el=$('eventLog');const row=document.createElement('div');row.textContent='• '+msg;el.prepend(row)}
+function connect(){const url=$('serverUrl').value.trim().replace(/\/$/,'');if(!url){status('Nhập địa chỉ máy chủ đã triển khai.','error');return}if(typeof io!=='function'){status('Không tải được thư viện Socket.IO. Kiểm tra kết nối mạng.','error');return}if(socket)socket.disconnect();socket=io(url,{transports:['websocket','polling'],timeout:10000});status('Đang kết nối…');socket.on('connect',()=>{status('Đã kết nối máy chủ.','success');$('createBtn').disabled=false;$('joinBtn').disabled=false;log('Đã kết nối máy chủ.')});socket.on('connect_error',e=>status('Không kết nối được: '+e.message,'error'));socket.on('disconnect',()=>status('Mất kết nối. Kết nối lại để tiếp tục.','error'));socket.on('app:error',e=>{$('actionStatus').textContent=e.message;status(e.message,'error');log('Lỗi: '+e.message)});socket.on('room:created',d=>{playerId=d.playerId;isHost=true;$('roomCode').value=d.code;log('Bạn đã tạo phòng '+d.code);});socket.on('room:joined',d=>{playerId=d.playerId;isHost=false;log('Đã tham gia phòng '+d.code)});socket.on('room:update',renderRoom);socket.on('game:your-role',d=>{myRole=d;$('myRolePanel').classList.remove('hidden');$('myRoleName').textContent=d.roleName;$('myRoleHint').textContent='Phe: '+(d.role==='wolf'?'Ma Sói':d.role==='seer'||d.role==='protector'||d.role==='witch'||d.role==='villager'?'Dân Làng':'vai đặc biệt');$('actionPanel').classList.remove('hidden');renderAction()});socket.on('game:event',e=>{log(e.message||'Có cập nhật ván chơi.');if(e.result?.win)log('Phe thắng: '+e.result.win)});socket.on('game:action-accepted',()=>{$('actionStatus').textContent='Đã ghi nhận hành động.';$('actionStatus').className='status success'});}
+function renderRoom(r){room=r;$('roomPanel').classList.remove('hidden');$('roomCodeDisplay').textContent=r.code;$('roomTitleDisplay').textContent=r.title;$('phaseBadge').textContent=(r.phase||'lobby').toLocaleUpperCase('vi')+' · VÒNG '+r.round;$('players').replaceChildren();r.players.forEach(p=>{const div=document.createElement('div');div.className='player';div.textContent=(p.connected?'🟢 ':'⚫ ')+p.name+(p.alive?'':' · Đã loại');$('players').append(div)});$('startGameBtn').disabled=!isHost||r.status!=='lobby';$('resolveNightBtn').disabled=!isHost||r.phase!=='night';$('resolveVoteBtn').disabled=!isHost||r.phase!=='day';const alive=r.players.filter(p=>p.alive);for(const id of ['targetPlayer','secondTarget']){const sel=$(id),old=sel.value;sel.replaceChildren(new Option('Chọn người chơi còn sống',''));alive.forEach(p=>sel.add(new Option(p.name,p.id)));if([...sel.options].some(o=>o.value===old))sel.value=old;}if(r.phase==='day'){$('submitVoteBtn').classList.remove('hidden');$('submitActionBtn').classList.add('hidden')}else{$('submitVoteBtn').classList.add('hidden');$('submitActionBtn').classList.remove('hidden')}}
+function renderAction(){if(!myRole||!room)return;const role=myRole.role;$('secondTargetWrap').classList.toggle('hidden',role!=='cupid');$('witchKindWrap').classList.toggle('hidden',role!=='witch');$('submitActionBtn').disabled=!['wolf','seer','protector','witch','cupid'].includes(role);$('submitVoteBtn').disabled=role==='';}
+$('connectBtn').addEventListener('click',connect);
+$('createBtn').addEventListener('click',()=>{if(!socket?.connected)return;socket.emit('room:create',{name:$('playerName').value,title:$('roomTitle').value})});
+$('joinBtn').addEventListener('click',()=>{if(!socket?.connected)return;socket.emit('room:join',{code:$('roomCode').value,name:$('playerName').value})});
+$('startGameBtn').addEventListener('click',()=>socket?.emit('game:start',{roles:[...document.querySelectorAll('.roleChoice:checked')].map(x=>x.value)}));
+$('resolveNightBtn').addEventListener('click',()=>socket?.emit('game:resolve-night'));
+$('resolveVoteBtn').addEventListener('click',()=>socket?.emit('game:resolve-vote'));
+$('submitActionBtn').addEventListener('click',()=>{if(!socket||!myRole)return;const payload={targetPlayerId:$('targetPlayer').value};if(myRole.role==='cupid')payload.secondTargetPlayerId=$('secondTarget').value;if(myRole.role==='witch')payload.kind=$('witchKind').value;socket.emit('game:night-action',payload)});
+$('submitVoteBtn').addEventListener('click',()=>socket?.emit('game:vote',{targetPlayerId:$('targetPlayer').value}));
+})();
+</script>
+</body>
+</html>
