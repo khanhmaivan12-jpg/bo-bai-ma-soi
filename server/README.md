@@ -1,0 +1,35 @@
+# Ma Soi realtime backend (MVP)
+
+This is an initial server-authoritative multiplayer service. It is not yet production-certified.
+
+## Deploy
+1. Deploy the `server/` directory to a Node.js host such as Render.
+2. Configure `CLIENT_ORIGIN` to the exact published frontend origin (do not leave it as `*` for a public production deployment).
+3. Check `/health`.
+4. Connect the web client using the deployed HTTPS endpoint; Socket.IO negotiates WSS automatically.
+5. Test a complete game with at least five real devices.
+
+A Render blueprint is provided at the repository root as `render.yaml`.
+
+## Events
+Client → server:
+- `room:create` { name, title }
+- `room:join` { code, name }
+- `game:start` { roles: ["seer", "protector"] } — host only
+- `game:night-action` { targetPlayerId, secondTargetPlayerId?, kind? }
+- `game:resolve-night` — host only
+- `game:vote` { targetPlayerId }
+- `game:resolve-vote` — host only
+
+Server → client:
+- `room:created`, `room:joined`
+- `room:update` — public roster/state only; no hidden roles
+- `game:your-role` — private role for the receiving socket
+- `game:action-accepted`, `game:event`, `app:error`
+
+## Current limitations
+- Rooms are held in memory and are lost on server restart or sleeping free instances.
+- Reconnect-token issuance is not yet wired to a token-verification flow.
+- Host recovery, persistent database, production-grade rate limiting, full rules coverage, comprehensive tests and online UI integration remain required.
+- The MVP supports a classic subset; custom/variant roles in docs/ROLES.md are not automatically implemented.
+- This backend is an implementation starting point, not a claim of a secure finished production service. Run security and gameplay testing before inviting the public.
