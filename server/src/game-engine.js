@@ -27,6 +27,7 @@ function publicRoom(room) {
     code: room.code, title: room.title, status: room.status, phase: room.phase,
     round: room.round, hostPlayerId: room.hostPlayerId, ruleset: room.ruleset,
     players: room.players.map(p => ({ id: p.id, name: p.name, connected: p.connected, alive: p.alive })),
+    ...(room.status === "ended" ? { revealedRoles: room.players.map(p => ({ playerId: p.id, role: room.roles[p.id], roleName: ROLE_DEFS[room.roles[p.id]]?.name || "Chưa rõ" })) } : {}),
     stateVersion: room.stateVersion
   };
 }
