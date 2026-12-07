@@ -23,8 +23,8 @@ The intended product has two modes:
 | Private pass-and-play role reveal | Present; players must protect the screen |
 | Vietnamese voice prompts | Implemented; voice availability varies by device/browser |
 | Fully automatic role abilities and night resolution | Not complete; moderator confirmation is still needed |
-| Realtime multiplayer across phones | Not implemented; requires a server |
-| Secure private role delivery and reconnect | Not implemented; requires backend and security testing |
+| Realtime multiplayer across phones | MVP client and Socket.IO server added; deployment and real-device verification remain |
+| Private role delivery | Server MVP sends role privately; reconnect/security review still required |
 | Complete individual 4K role-art library | Not complete; requires a separate asset-production pass |
 | Production release validation | Not complete; use docs/ROADMAP.md |
 
@@ -34,7 +34,7 @@ https://khanhmaivan12-jpg.github.io/bo-bai-ma-soi/
 
 If Pages has not been enabled in repository Settings → Pages, enable deployment from the main branch and repository root first.
 
-## Product architecture
+## Online mode MVP\n- Open `online.html` for the separate-phone interface.\n- Backend source is in `server/`; deployment blueprint is `render.yaml`.\n- The backend must be deployed and `CLIENT_ORIGIN` configured before online play works. It currently keeps rooms in memory and is not production-certified.\n\n## Product architecture
 - **Client:** responsive HTML/CSS/JavaScript, card gallery, setup, role reveal, phase UI, voice director.
 - **Game core (next):** deterministic state machine, per-role rules, action validation, win conditions and event log.
 - **Persistence (next):** versioned local save/restore.
