@@ -52,6 +52,9 @@ jobs:
               raise SystemExit("Missing required components: " + ", ".join(missing))
           print("Required client components are present.")
           PY
+      - name: Test realtime game engine
+        working-directory: server
+        run: npm install && npm test
       - name: Configure Pages
         uses: actions/configure-pages@v5
   deploy:
