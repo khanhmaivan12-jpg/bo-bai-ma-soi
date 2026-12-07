@@ -19,7 +19,7 @@ test("creates unique six-character room code and safe public snapshot", () => {
 
 test("rejects starting a game with fewer than five players", () => {
   const room = engine.createRoom({ hostName: "Host" });
-  assert.throws(() => engine.startGame(room, room.hostPlayerId, []), /5 đến 20/);
+  assert.throws(() => engine.startGame(room, room.hostPlayerId, []), /ít nhất 5/);
 });
 
 test("only host can start and role assignments remain private", () => {
