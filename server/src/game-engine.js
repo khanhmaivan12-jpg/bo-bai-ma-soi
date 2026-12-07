@@ -140,7 +140,7 @@ function resolveNight(room, playerId) {
   if (room.phase !== "night") throw new Error("Hiện không phải ban đêm.");
   const wolfActions = Object.values(room.nightActions).filter(a => a.role === "wolf");
   const protection = new Set(Object.values(room.nightActions).filter(a => a.role === "protector").map(a => a.targetPlayerId));
-  const seerActions = Object.values(room.nightActions).filter(a => a.role === "seer");
+  const seerActions = Object.entries(room.nightActions).filter(([, a]) => a.role === "seer").map(([playerId, action]) => ({ playerId, ...action }));
   const witchActions = Object.values(room.nightActions).filter(a => a.role === "witch");
   const deaths = new Set();
   const wolfTarget = wolfActions.length ? wolfActions[wolfActions.length - 1].targetPlayerId : null;
@@ -153,15 +153,16 @@ function resolveNight(room, playerId) {
     const p = room.players.find(x => x.id === id);
     if (p?.alive) { p.alive = false; room.log.push(p.name + " đã bị loại trong đêm."); }
   }
-  for (const a of seerActions) {
-    const role = room.roles[a.targetPlayerId];
-    room.log.push("private:" + a.role + ":" + a.targetPlayerId + ":" + (ROLE_DEFS[role]?.faction === "wolf" ? "wolf" : "not-wolf"));
-  }
+  const seerResults = seerActions.map(a => {
+    const target = room.players.find(p => p.id === a.targetPlayerId);
+    const targetRole = room.roles[a.targetPlayerId];
+    return { playerId: a.playerId, targetPlayerId: a.targetPlayerId, targetName: target?.name || "Mục tiêu", isWolf: ROLE_DEFS[targetRole]?.faction === "wolf" };
+  });
   room.nightActions = {}; room.votes = {}; room.phase = "day";
   room.log.push("Trời sáng. Chuyển sang thảo luận và bỏ phiếu.");
   const win = checkWin(room);
   room.stateVersion++;
-  return { deaths: [...deaths], win };
+  return { deaths: [...deaths], win, seerResults };
 }
 function submitVote(room, playerId, targetId) {
   if (room.status !== "playing" || room.phase !== "day") throw new Error("Hiện không phải lượt bỏ phiếu.");
