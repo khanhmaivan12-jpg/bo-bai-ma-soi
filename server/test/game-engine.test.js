@@ -121,3 +121,16 @@ test("public snapshots reveal roles only after the game ends", () => {
   assert.equal(snapshot.revealedRoles.length, 8);
   assert.ok(snapshot.revealedRoles.every(p => p.role && p.roleName));
 });
+
+test("a tied daytime vote eliminates nobody and advances to the next night", () => {
+  const { room, host } = fillRoom(8);
+  engine.startGame(room, host.id, []);
+  room.phase = "day";
+  const [voterA, voterB, targetA, targetB] = room.players;
+  room.votes = { [voterA.id]: targetA.id, [voterB.id]: targetB.id };
+  const result = engine.resolveVote(room, host.id);
+  assert.equal(targetA.alive, true);
+  assert.equal(targetB.alive, true);
+  assert.equal(result.phase, "night");
+  assert.equal(result.round, 2);
+});
