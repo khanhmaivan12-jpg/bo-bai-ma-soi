@@ -33,9 +33,37 @@ footer{text-align:center;color:#7589a4;font-size:12px;padding:28px 14px 34px;let
 .game-pane{padding:18px}.game-pane[hidden]{display:none!important}.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.game-field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}.game-field label,.field-label{font-size:13px;color:#bcd0e8;font-weight:750}.game-input,.game-textarea{width:100%;background:#081321;color:var(--text);border:1px solid #304968;border-radius:12px;padding:12px;font:inherit;outline:none}.game-textarea{min-height:138px;resize:vertical;line-height:1.5}.role-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 16px}.role-option{display:flex;align-items:center;gap:8px;border:1px solid #293f5c;background:#0a1526;padding:10px;border-radius:12px;font-size:13px}.role-option input{accent-color:#55c8ff;width:17px;height:17px}.game-hint{font-size:12px;line-height:1.55;color:#93a9c5;margin:8px 0 14px}.game-status{border:1px solid #2b4564;background:#0a1526;border-radius:14px;padding:14px;margin:10px 0}.game-status h3{margin:0 0 8px}.game-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.role-reveal{border:1px solid #4d7194;border-radius:18px;padding:22px 16px;text-align:center;background:radial-gradient(circle at 50% 0,#164c7b88,transparent 65%),#07111f;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center}.role-reveal .emoji{font-size:48px}.role-reveal h3{font-size:27px;margin:8px 0}.role-reveal p{color:#bdcde0;line-height:1.5;margin:0}.player-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.player-chip{border:1px solid #2a405d;background:#0a1526;padding:10px;border-radius:12px;font-size:13px}.player-chip.dead{opacity:.48;text-decoration:line-through;border-color:#713744}.player-chip .small{display:block;color:#90a8c3;margin-top:4px}.phase-badge{display:inline-block;border:1px solid #426383;border-radius:999px;padding:5px 10px;color:#9edcff;font-size:12px;font-weight:800;letter-spacing:.06em}.vote-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #233750}.vote-row select{flex:1;min-width:0}.game-footnote{color:#8ea3bd;font-size:12px;line-height:1.6;margin-top:16px}
 @media(max-width:520px){.game-pane{padding:13px}.game-grid{grid-template-columns:1fr}.role-options,.player-list{grid-template-columns:repeat(2,minmax(0,1fr))}.game-head{padding:15px}}
 
+
+/* EXPERIENCE HUB PRODUCTION LAYER */
+:root{--gold:#e7bd67;--blue:#55c8ff}
+body.intro-locked{overflow:hidden}
+#cinematicIntro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#183e68 0,#07101f 48%,#02050b 100%);transition:opacity .8s ease,visibility .8s ease}
+#cinematicIntro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+#cinematicIntro:before,#cinematicIntro:after{content:"";position:absolute;width:70vmax;height:70vmax;border:1px solid #80cfff24;border-radius:50%;animation:moonOrbit 10s linear infinite}
+#cinematicIntro:after{width:52vmax;height:52vmax;border-color:#e7bd6730;animation-direction:reverse}
+.intro-stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 12% 18%,#fff9 40%,transparent 100%),radial-gradient(1px 1px at 77% 24%,#fff9 40%,transparent 100%),radial-gradient(2px 2px at 62% 79%,#e7bd67aa 40%,transparent 100%),radial-gradient(1px 1px at 32% 68%,#fff9 40%,transparent 100%);animation:starPulse 2.8s ease-in-out infinite alternate}
+.intro-content{position:relative;z-index:1;text-align:center;padding:24px;max-width:760px;animation:introRise 1.2s cubic-bezier(.2,.8,.2,1) both}
+.intro-emblem{width:112px;height:112px;margin:0 auto 22px;border:1px solid #e7bd67aa;border-radius:50%;display:grid;place-items:center;font-size:54px;background:radial-gradient(circle,#17446b,#08111f 70%);box-shadow:0 0 50px #55c8ff22,inset 0 0 24px #e7bd6718}
+.intro-kicker{color:#8bdcff;font-size:11px;letter-spacing:.32em;font-weight:900}.intro-title{font-size:clamp(42px,10vw,88px);font-weight:1000;letter-spacing:.1em;margin:12px 0;background:linear-gradient(100deg,#fff,#9ddcff 45%,#f4d48b 80%);color:transparent;background-clip:text;-webkit-background-clip:text;text-shadow:0 0 38px #55c8ff22}.intro-subtitle{color:#bacbe0;letter-spacing:.08em;line-height:1.7}.intro-progress{height:3px;max-width:310px;margin:30px auto 18px;background:#ffffff18;border-radius:9px;overflow:hidden}.intro-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#55c8ff,#e7bd67);box-shadow:0 0 12px #55c8ff;animation:introProgress 10s linear forwards}.intro-skip{border:1px solid #58718d;background:#091525bb;color:#eaf5ff;border-radius:999px;padding:10px 18px;font:inherit;font-size:13px;cursor:pointer}
+#directorPanel{border:1px solid #3b5c7d;border-radius:18px;padding:16px;margin:12px 0;background:radial-gradient(ellipse at 100% 0,#19466a55,transparent 65%),#081321}
+.director-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.director-title{font-size:16px;font-weight:900}.director-state{color:#8edcff;font-size:11px;letter-spacing:.12em;font-weight:900}.director-script{font-size:14px;line-height:1.65;color:#d7e5f5;min-height:48px;margin:12px 0}.director-progress{height:4px;background:#20334c;border-radius:8px;overflow:hidden}.director-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#55c8ff,#e7bd67);transition:width .25s}.director-options{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.director-options button{border:1px solid #355170;background:#101d31;color:#edf5ff;border-radius:10px;padding:10px 12px;font:inherit;font-size:13px;font-weight:750;cursor:pointer}.director-options button.primary{background:#164366;border-color:#55c8ff}.director-note{font-size:11px;line-height:1.5;color:#92a8c2;margin-top:10px}
+@keyframes moonOrbit{to{transform:rotate(360deg)}}@keyframes starPulse{to{opacity:.45;transform:scale(1.04)}}@keyframes introRise{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes introProgress{to{width:100%}}
+@media(prefers-reduced-motion:reduce){#cinematicIntro:before,#cinematicIntro:after,.intro-stars,.intro-content,.intro-progress span{animation:none}*{scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
+
+<div id="cinematicIntro" role="dialog" aria-label="Mở đầu Ma Sói Experience Hub">
+  <div class="intro-stars"></div><div class="intro-content">
+    <div class="intro-emblem" aria-hidden="true">🌙</div>
+    <div class="intro-kicker">CLB HẠT NHÂN – THIỆN NGUYỆN · PRESENTS</div>
+    <div class="intro-title">MA SÓI</div>
+    <div class="intro-subtitle">WEREWOLF EXPERIENCE HUB<br>Đêm xuống. Vai trò thức tỉnh. Niềm tin trở thành vũ khí.</div>
+    <div class="intro-progress"><span></span></div>
+    <button class="intro-skip" id="skipIntroBtn">Bỏ qua intro · Vào trải nghiệm</button>
+  </div>
+</div>
 <header>
   <div class="logo">EXPERIENCE HUB · CLB HẠT NHÂN – THIỆN NGUYỆN</div>
   <h1 class="title">MA SÓI</h1>
@@ -225,5 +253,56 @@ $('resetGameBtn').addEventListener('click',()=>{if(!game)return;if(!confirm('Xá
 })();
 
 </script>
+
+
+/* Intro, accessibility and Vietnamese voice-led director */
+(()=> {
+ const intro=document.getElementById('cinematicIntro'), skip=document.getElementById('skipIntroBtn');
+ if(intro){
+  document.body.classList.add('intro-locked');
+  let dismissed=false;
+  const close=()=>{if(dismissed)return;dismissed=true;intro.classList.add('is-leaving');document.body.classList.remove('intro-locked');setTimeout(()=>intro.remove(),900)};
+  skip?.addEventListener('click',close);
+  window.setTimeout(close,10000);
+ }
+ const $=id=>document.getElementById(id);
+ const panel=$('directorPanel');
+ if(!panel)return;
+ const playPane=$('playPane');
+ if(playPane)playPane.insertBefore(panel,playPane.firstChild);
+ let steps=[],stepIndex=0,muted=false,voices=[],voice=null;
+ const state=$('directorState'),script=$('directorScript'),progress=$('directorProgress'),next=$('directorNextBtn');
+ function loadVoices(){if(!('speechSynthesis'in window))return;voices=window.speechSynthesis.getVoices();voice=voices.find(v=>/^vi(-|_)/i.test(v.lang))||null}
+ if('speechSynthesis'in window){loadVoices();window.speechSynthesis.onvoiceschanged=loadVoices}
+ function say(text){if(muted||!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='vi-VN';u.rate=.88;u.pitch=.92;if(voice)u.voice=voice;window.speechSynthesis.speak(u)}
+ function showStep(autoSpeak=true){
+  if(!steps.length){script.textContent='Chưa có kịch bản lời dẫn. Hãy tạo ván và chuyển sang ban đêm.';state.textContent='SẴN SÀNG';progress.style.width='0%';next.disabled=true;return}
+  const s=steps[stepIndex];state.textContent=s.label.toLocaleUpperCase('vi');script.textContent=s.text;progress.style.width=((stepIndex+1)/steps.length*100)+'%';next.disabled=stepIndex>=steps.length-1;next.textContent=stepIndex>=steps.length-1?'Đã đến bước cuối':'Tiếp lời dẫn →';if(autoSpeak)say(s.text)
+ }
+ function makeNightScript(){
+  const activeRoles=[...document.querySelectorAll('#roleOptions input:checked')].map(x=>x.value);
+  const labels={cupid:['Thần Tình Yêu','Thần Tình Yêu, hãy thức dậy và chọn hai người kết đôi. Quản trò xác nhận lựa chọn, sau đó mời Thần Tình Yêu đi ngủ.'],seer:['Tiên Tri','Tiên Tri, hãy thức dậy và chọn một người để soi. Quản trò xác nhận kết quả theo luật bàn chơi, sau đó mời Tiên Tri đi ngủ.'],doctor:['Bảo Vệ','Bảo Vệ, hãy thức dậy và chọn một người cần bảo vệ. Quản trò xác nhận lựa chọn, sau đó mời Bảo Vệ đi ngủ.'],guard:['Người Gác Đêm','Người Gác Đêm, hãy thức dậy và chọn mục tiêu theo luật đã thống nhất. Quản trò xác nhận lựa chọn, sau đó mời Người Gác Đêm đi ngủ.'],witch:['Phù Thủy','Phù Thủy, hãy thức dậy. Quản trò thông báo tình huống và xác nhận việc dùng bình cứu hoặc bình độc nếu còn. Sau đó mời Phù Thủy đi ngủ.'],wolf:['Phe Ma Sói','Phe Ma Sói, hãy thức dậy, nhận biết đồng đội và thống nhất mục tiêu. Quản trò ghi nhận mục tiêu tấn công, sau đó mời toàn bộ Ma Sói đi ngủ.'],alphaWolf:['Sói Đầu Đàn','Sói Đầu Đàn, hãy thức dậy và thực hiện năng lực nếu luật bàn chơi có áp dụng. Quản trò xác nhận kết quả, sau đó mời Sói Đầu Đàn đi ngủ.'],whiteWolf:['Sói Trắng','Sói Trắng, hãy thức dậy nếu điều kiện năng lực của vai này đã đến. Quản trò áp dụng đúng biến thể luật đã công bố, sau đó mời Sói Trắng đi ngủ.'],littleGirl:['Cô Bé','Cô Bé, hành động theo quy tắc quan sát đã thống nhất và bảo đảm an toàn. Sau đó mời Cô Bé đi ngủ.']};
+  const order=['cupid','wolf','alphaWolf','whiteWolf','seer','doctor','guard','witch','littleGirl'];
+  const list=[{label:'Mở đêm',text:'Đêm xuống. Tất cả người chơi nhắm mắt và giữ im lặng. Quản trò chuẩn bị điều hành các vai có mặt trong ván.'}];
+  order.forEach(k=>{if(activeRoles.includes(k)|| (k==='wolf')){const v=labels[k];if(v)list.push({label:v[0],text:v[1]})}});
+  list.push({label:'Khép đêm',text:'Tất cả các vai đã đến lượt hãy đi ngủ. Quản trò tổng hợp các lựa chọn, kiểm tra hiệu ứng bảo vệ và năng lực, sau đó chuẩn bị công bố kết quả ban ngày.'});
+  return list;
+ }
+ function makeDayScript(){return [
+  {label:'Bắt đầu ngày',text:'Trời đã sáng. Tất cả người chơi mở mắt. Quản trò công bố diễn biến đêm theo luật bàn chơi, không tiết lộ thông tin bí mật ngoài quy định.'},
+  {label:'Thảo luận',text:'Mời người chơi thảo luận, đưa ra lập luận và đặt câu hỏi. Hãy tôn trọng thời gian phát biểu và không tiết lộ thông tin trái luật.'},
+  {label:'Bỏ phiếu',text:'Đến thời điểm bỏ phiếu. Quản trò hướng dẫn mọi người chốt phiếu, kiểm tra kết quả và xử lý trường hợp hòa theo luật đã thống nhất.'},
+  {label:'Chốt ngày',text:'Quản trò xác nhận người bị loại, giải quyết năng lực phát sinh nếu có và kiểm tra điều kiện chiến thắng trước khi bắt đầu đêm tiếp theo.'}
+ ]}
+ function buildSteps(){const badge=$('phaseBadge')?.textContent||'';steps=/ĐÊM|NIGHT/i.test(badge)?makeNightScript():makeDayScript();stepIndex=0;showStep(true)}
+ $('directorStartBtn').addEventListener('click',()=>{if(!steps.length||stepIndex>=steps.length)buildSteps();else showStep(true)});
+ next.addEventListener('click',()=>{if(stepIndex<steps.length-1){stepIndex++;showStep(true)}});
+ $('directorRepeatBtn').addEventListener('click',()=>showStep(true));
+ $('directorStopBtn').addEventListener('click',()=>{if('speechSynthesis'in window)window.speechSynthesis.cancel();state.textContent='ĐÃ DỪNG'});
+ $('directorMuteBtn').addEventListener('click',()=>{muted=!muted;if(muted&&'speechSynthesis'in window)window.speechSynthesis.cancel();$('directorMuteBtn').textContent=muted?'🔇 Giọng đọc: tắt':'🔊 Giọng đọc: bật';if(!muted)showStep(true)});
+ document.getElementById('advancePhaseBtn')?.addEventListener('click',()=>setTimeout(()=>{if(($('phaseBadge')?.textContent||'').includes('ĐÊM')){steps=makeNightScript();stepIndex=0;showStep(true)}else if(($('phaseBadge')?.textContent||'').includes('NGÀY')){steps=makeDayScript();stepIndex=0;showStep(true)}},50));
+ document.getElementById('createGameBtn')?.addEventListener('click',()=>setTimeout(()=>{steps=[];stepIndex=0;state.textContent='SẴN SÀNG';script.textContent='Ván đã được tạo. Sau khi chia vai, chuyển sang Điều hành ván và bấm “Bắt đầu đêm” để chạy lời dẫn.';progress.style.width='0%';next.disabled=true},100));
+})();
+
 </body>
 </html>
