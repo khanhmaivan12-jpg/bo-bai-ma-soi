@@ -38,9 +38,10 @@ Static website: https://khanhmaivan12-jpg.github.io/bo-bai-ma-soi/
 - Online lobby: online.html
 - Backend: server/
 - Render blueprint: render.yaml
+- [Deploy backend to Render](https://render.com/deploy?repo=https://github.com/khanhmaivan12-jpg/bo-bai-ma-soi) — requires repository owner sign-in and creation of the service
 - Android deployment guide: docs/ANDROID_DEPLOY.md
 
-GitHub Pages serves only static files. For online play, deploy the backend separately and set CLIENT_ORIGIN to the exact published frontend origin. Open online.html, enter the backend URL, connect, create a room, then share the generated invite link; when the backend URL is present, it is included in the invite. Returning players can reconnect from the same browser using a rotating single-use token and recover their private role while the same server process and room still exist. This flow is not confirmed live until the backend's /health endpoint and a complete match are tested.
+GitHub Pages serves only static files. For online play, create the backend service from the [Render deployment blueprint](https://render.com/deploy?repo=https://github.com/khanhmaivan12-jpg/bo-bai-ma-soi), then verify its `/health` endpoint and enter its HTTPS URL in online.html. The service is not live until the repository owner completes this authenticated deployment. The blueprint sets `CLIENT_ORIGIN` to the current published frontend origin. Open online.html, enter the backend URL, connect, create a room, then share the generated invite link; when the backend URL is present, it is included in the invite. Returning players can reconnect from the same browser using a rotating single-use token and recover their private role while the same server process and room still exist. This flow is not confirmed live until the backend's /health endpoint and a complete match are tested.
 
 ## Documents
 
