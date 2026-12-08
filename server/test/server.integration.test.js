@@ -91,7 +91,11 @@ test("online flow keeps roles private and restores a player with a rotated singl
   }
 
   const moderatorRosterPromise = eventOnce(host, "game:moderator-roles");
-  const startedSnapshotPromise = eventOnce(host, "room:update");
+  const startedSnapshotPromise = new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("Game did not enter playing state")), 5000);
+    const handler = snapshot => { if (snapshot.status === "playing" && snapshot.phase === "night") { clearTimeout(timer); host.off("room:update", handler); resolve(snapshot); } };
+    host.on("room:update", handler);
+  });
   const rolePromises = [host, ...guests].map(client => eventOnce(client, "game:your-role"));
   let nonHostModeratorEvents = 0;
   guests.forEach(guest => guest.on("game:moderator-roles", () => { nonHostModeratorEvents++; }));
