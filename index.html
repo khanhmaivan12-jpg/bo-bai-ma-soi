@@ -90,7 +90,7 @@ html{scroll-behavior:auto}body{overflow-x:hidden}.topbar{padding:14px clamp(16px
     <button class="hub-tile tile-online" id="onlineMode"><span class="tile-index">02</span><span class="tile-icon">⌘</span><strong>Phòng trực tuyến</strong><small>Mỗi người dùng một điện thoại</small><span class="tile-cta">VÀO PHÒNG ↗</span></button>
   </div>
   <nav class="quick-dock" aria-label="Tìm hiểu nhanh">
-    <button id="showRoles"><span>✧</span> Nhân vật</button>
+    <button id="rolesOpen"><span>✧</span> Nhân vật</button>
     <button id="guideOpen"><span>☷</span> Luật chơi</button>
     <button id="modesOpen"><span>♧</span> Cách chơi</button>
     <button id="settingsOpen"><span>⚙</span> Cài đặt</button>
@@ -128,7 +128,7 @@ function closeModal(id){$(id).classList.add("hidden");if(!document.querySelector
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeModal(b.dataset.close)));
 $("startLocal").onclick=$("localMode").onclick=()=>{openModal("setupModal");$("playerNames").focus()};
 $("onlineTop").onclick=$("onlineMode").onclick=()=>{location.href="online.html"};
-$("showRoles").onclick=$("codexMode").onclick=()=>openModal("rolesModal");
+$("showRoles").onclick=$("rolesOpen").onclick=()=>openModal("rolesModal");
 $("startLocalFromModal").onclick=()=>{closeModal("modesModal");openModal("setupModal");$("playerNames").focus()};
 $("guideOpen").onclick=()=>openModal("guideModal");
 $("modesOpen").onclick=()=>openModal("modesModal");
