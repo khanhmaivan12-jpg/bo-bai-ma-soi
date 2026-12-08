@@ -220,13 +220,46 @@ $("startLocal").onclick=$("localMode").onclick=()=>{openModal("setupModal");$("p
 $("onlineTop").onclick=$("onlineMode").onclick=$("onlineFromSettings").onclick=()=>{location.href="online.html"};
 $("showRoles").onclick=()=>document.getElementById("characters").scrollIntoView({behavior:"smooth"});
 $("startLocalFromSection").onclick=()=>{openModal("setupModal");$("playerNames").focus()};
+function roleArtSvg(r){
+ const palettes={
+ villager:["#8fa8b5","#354b5c"],seer:["#9b8bea","#282a59"],bodyguard:["#6eb7c7","#234e62"],witch:["#bd8ce8","#4a2865"],hunter:["#d5a65e","#59402a"],cupid:["#f19cb8","#71364f"],elder:["#d6c08a","#675132"],half_wolf:["#a8aeb8","#3a414b"],mayor:["#d9b66f","#61472a"],little_girl:["#86c8a9","#245747"],knight:["#9dbde7","#314a70"],spirit_medium:["#8c9fe3","#34346a"],werewolf:["#d77a72","#61272d"],alpha_wolf:["#f0b65c","#77301f"],wolf_seer:["#9b8bea","#302455"],cursed_wolf:["#a77ce0","#45225f"],wolf_cub:["#c7d6dc","#465a6b"],shadow_wolf:["#76849b","#141b2c"],tanner:["#caa77d","#493a32"],wild_child:["#9ecb88","#2b5842"],angel:["#f4d58b","#6f5a42"],detective:["#91b6d9","#283d59"],troublemaker:["#d79bd9","#57325c"],reviver:["#83c7a0","#275747"]};
+ const p=palettes[r.id]||["#c4ad7b","#493a32"],wolf=r.faction==="werewolf"||["half_wolf","wolf_cub"].includes(r.id);
+ const hair=wolf?'<path d="M111 164 L91 125 L123 141 L139 106 L159 137 L185 109 L195 143 L226 125 L213 168Z" fill="#d6d8dc" stroke="#252a35" stroke-width="7" stroke-linejoin="round"/>':'<path d="M113 156 Q101 111 147 102 Q196 98 215 142 L211 179 L112 180Z" fill="#292d3a" stroke="#151923" stroke-width="7"/>';
+ let accessory="";
+ const props={
+ seer:'<circle cx="245" cy="224" r="24" fill="#a4e9ff" fill-opacity=".28" stroke="#a4e9ff" stroke-width="5"/><circle cx="245" cy="224" r="10" fill="#e7fbff"/>',
+ bodyguard:'<path d="M230 192 L270 205 L265 248 Q249 267 230 248Z" fill="#83cde1" stroke="#e7f8ff" stroke-width="5"/><path d="M240 215 L250 225 L262 209" fill="none" stroke="#fff" stroke-width="5"/>',
+ witch:'<path d="M107 121 L156 42 L202 121Z" fill="#30203f" stroke="#c7a5ff" stroke-width="5"/><path d="M91 123 Q157 103 218 123 L207 135 L102 135Z" fill="#5b3979" stroke="#c7a5ff" stroke-width="4"/>',
+ hunter:'<path d="M103 125 Q155 98 212 125 L205 138 L108 138Z" fill="#6c4a2b" stroke="#e4bf78" stroke-width="5"/><path d="M155 101 L175 71 L195 105Z" fill="#8e6337"/>',
+ cupid:'<path d="M108 169 Q55 125 65 184 Q75 218 117 205 M202 169 Q249 125 260 184 Q250 218 207 205" fill="#fff1f4" stroke="#e9a2bd" stroke-width="7"/><path d="M228 173 L264 153" stroke="#f9dce7" stroke-width="5"/><path d="M263 153 l-8 -12 l17 2Z" fill="#ff9dbb"/>',
+ elder:'<path d="M119 184 Q157 213 195 184 L190 219 Q157 241 124 219Z" fill="#f0e7d7" stroke="#9a7b5c" stroke-width="4"/>',
+ mayor:'<path d="M120 117 L128 86 L150 102 L165 72 L182 102 L207 86 L211 120Z" fill="#d8b45e" stroke="#fff0b5" stroke-width="5"/>',
+ little_girl:'<path d="M111 137 Q156 85 205 137 L198 163 L119 163Z" fill="#4e6c51" stroke="#b7dfaa" stroke-width="5"/><path d="M119 143 L193 143" stroke="#e8d5a2" stroke-width="6"/>',
+ knight:'<path d="M111 119 L122 94 L190 94 L204 119 L198 173 L157 190 L116 173Z" fill="#9caec5" stroke="#e7f4ff" stroke-width="6"/><path d="M135 128 L179 128 M157 105 L157 171" stroke="#d9e8f6" stroke-width="5"/>',
+ spirit_medium:'<circle cx="157" cy="79" r="28" fill="none" stroke="#e4d8ff" stroke-width="5"/><path d="M157 39 L164 59 L185 61 L169 74 L174 94 L157 83 L140 94 L145 74 L129 61 L150 59Z" fill="#e7ddff"/>',
+ werewolf:'<path d="M108 160 L94 121 L125 139 L140 104 L160 137 L184 104 L198 139 L224 120 L211 164Z" fill="#d2d4da" stroke="#252a35" stroke-width="7"/>',
+ alpha_wolf:'<path d="M117 115 L128 84 L150 99 L165 66 L182 99 L205 84 L214 116Z" fill="#e7b95b" stroke="#fff0b1" stroke-width="5"/>',
+ wolf_seer:'<circle cx="157" cy="80" r="27" fill="#9c87e8" fill-opacity=".3" stroke="#c4b5fd" stroke-width="4"/><path d="M157 58 L164 74 L181 77 L168 89 L171 106 L157 97 L143 106 L146 89 L133 77 L150 74Z" fill="#d7cbff"/>',
+ cursed_wolf:'<path d="M124 87 L145 108 L157 78 L172 108 L193 87 L187 126 L132 126Z" fill="#b6a1ff" stroke="#f1eaff" stroke-width="4"/><path d="M138 143 L150 153 L141 166 L157 162 L171 174" fill="none" stroke="#e5d7ff" stroke-width="5"/>',
+ wolf_cub:'<path d="M119 148 L103 121 L130 134 L143 114 L158 135 L176 114 L190 135 L212 121 L198 151Z" fill="#d7dce3" stroke="#343b47" stroke-width="6"/>',
+ shadow_wolf:'<path d="M109 158 L91 119 L124 137 L140 103 L160 136 L183 103 L200 137 L224 119 L210 161Z" fill="#121722" stroke="#75839b" stroke-width="6"/><ellipse cx="139" cy="163" rx="8" ry="5" fill="#ffe68a"/><ellipse cx="178" cy="163" rx="8" ry="5" fill="#ffe68a"/>',
+ tanner:'<path d="M109 125 Q156 104 207 125 L201 138 L115 138Z" fill="#7a654e" stroke="#d4c0a3" stroke-width="4"/>',
+ wild_child:'<path d="M109 139 Q156 95 205 139 L197 162 L118 162Z" fill="#3c704d" stroke="#a6d7a5" stroke-width="5"/><path d="M121 130 L135 113 L147 131 L160 111 L174 131 L190 113 L198 132" fill="none" stroke="#b8dca4" stroke-width="5"/>',
+ angel:'<path d="M107 165 Q57 122 68 184 Q79 214 117 201 M203 165 Q251 122 263 184 Q251 214 210 201" fill="#fff9dd" stroke="#ead9a3" stroke-width="6"/><ellipse cx="157" cy="65" rx="27" ry="10" fill="none" stroke="#f6dc8c" stroke-width="5"/>',
+ detective:'<path d="M107 124 Q156 99 211 124 L204 137 L112 137Z" fill="#604b39" stroke="#d9c09a" stroke-width="5"/><circle cx="229" cy="211" r="20" fill="none" stroke="#dcecff" stroke-width="6"/><path d="M243 226 L260 244" stroke="#dcecff" stroke-width="7"/>',
+ troublemaker:'<path d="M108 121 L116 90 L137 104 L157 79 L176 104 L198 90 L207 122Z" fill="#744b85" stroke="#edc7ff" stroke-width="5"/><circle cx="130" cy="220" r="8" fill="#f8d36b"/><circle cx="186" cy="235" r="7" fill="#f8d36b"/>',
+ reviver:'<path d="M230 197 L252 197 L249 231 Q241 245 233 231Z" fill="#7de0ae" fill-opacity=".6" stroke="#c5ffe0" stroke-width="4"/><path d="M235 190 L247 190" stroke="#c5ffe0" stroke-width="5"/><path d="M241 205 L241 224 M232 214 L250 214" stroke="#fff" stroke-width="4"/>'
+ };
+ accessory=props[r.id]||"";
+ const face=wolf?'<path d="M130 169 L144 174 L157 168 L171 174 L185 169" fill="none" stroke="#272b35" stroke-width="5" stroke-linecap="round"/><path d="M136 184 L157 196 L178 184" fill="#f7f4ef" stroke="#292d35" stroke-width="4"/>':'<ellipse cx="138" cy="165" rx="6" ry="9" fill="#222632"/><ellipse cx="178" cy="165" rx="6" ry="9" fill="#222632"/><circle cx="140" cy="162" r="2.5" fill="#fff"/><circle cx="180" cy="162" r="2.5" fill="#fff"/><path d="M145 183 Q157 193 171 183" fill="none" stroke="#9d6659" stroke-width="4" stroke-linecap="round"/>';
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 420"><defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="'+p[0]+'"/><stop offset="1" stop-color="'+p[1]+'"/></linearGradient><radialGradient id="glow"><stop stop-color="'+p[0]+'" stop-opacity=".8"/><stop offset="1" stop-color="'+p[1]+'" stop-opacity="0"/></radialGradient></defs><rect width="320" height="420" rx="22" fill="url(#bg)"/><circle cx="160" cy="170" r="150" fill="url(#glow)"/><circle cx="253" cy="66" r="25" fill="#fff" opacity=".12"/><g fill="#f8e8bd" opacity=".85"><circle cx="45" cy="63" r="3"/><circle cx="272" cy="131" r="3"/><circle cx="67" cy="187" r="2"/><path d="M45 118 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4Z"/></g><rect x="15" y="15" width="290" height="390" rx="16" fill="none" stroke="#f1d6a0" stroke-opacity=".55" stroke-width="2"/><path d="M60 355 Q65 258 120 244 L195 244 Q255 263 260 355Z" fill="'+p[1]+'" stroke="#e6d6b8" stroke-width="5"/><path d="M108 270 L91 347 M208 270 L229 347" stroke="'+p[0]+'" stroke-width="14" stroke-linecap="round"/>'+hair+'<ellipse cx="157" cy="168" rx="51" ry="61" fill="'+(wolf?"#d9dce2":"#e8c6a0")+'" stroke="#252a35" stroke-width="7"/>'+face+'<path d="M119 215 Q157 235 195 215 L207 260 Q158 286 107 260Z" fill="'+p[0]+'" stroke="#e7d9be" stroke-width="5"/><circle cx="157" cy="247" r="14" fill="#f3d9a0" stroke="#fff0c5" stroke-width="3"/>'+accessory+'<path d="M22 380 Q160 350 298 380" fill="none" stroke="#f1d6a0" stroke-opacity=".4" stroke-width="2"/></svg>';
+}
 function renderRoles(){
  const grid=$("roleGrid");grid.replaceChildren();
  roleCatalog.forEach((r,i)=>{
   const card=document.createElement("button");card.type="button";card.className="role-card role-catalog-card";card.dataset.roleId=r.id;card.setAttribute("aria-label","Xem hồ sơ "+r.name);
   const art=document.createElement("div");art.className="role-art";
-  if(r.image){const img=document.createElement("img");img.src="./assets/roles/"+r.image;img.alt=r.name;img.loading="lazy";img.onerror=()=>{img.remove();art.classList.add("role-art-fallback");art.textContent=r.faction==="werewolf"?"☾":r.faction.startsWith("neutral")?"✧":"✦"};art.append(img)}
-  else {art.classList.add("role-art-fallback");art.textContent=r.faction==="werewolf"?"☾":r.faction.startsWith("neutral")?"✧":"✦"}
+  const img=document.createElement("img");img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(roleArtSvg(r));img.alt=r.name+" — minh họa nhân vật";img.loading="lazy";art.append(img);
   const foot=document.createElement("div");foot.className="role-card-foot";
   const faction=document.createElement("small");faction.textContent=r.faction==="werewolf"?"PHE SÓI":r.faction.startsWith("neutral")?"TRUNG LẬP":"PHE DÂN";
   const title=document.createElement("h3");title.textContent=r.name;
