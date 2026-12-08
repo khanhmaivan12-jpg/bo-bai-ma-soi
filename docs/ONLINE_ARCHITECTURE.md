@@ -60,3 +60,8 @@ The server alone assigns roles, validates actions, advances phases and calculate
 
 ## Release gate
 Do not advertise online multiplayer until the server is deployed, all authorization tests pass, two or more real phones have completed a full game, and reconnect behavior has been tested under interrupted connectivity.
+
+
+## Deploy the current backend MVP
+
+The current implementation uses Node.js and Socket.IO in `server/`, with an in-memory room store. To create a hosted instance, use the [Render blueprint deployment link](https://render.com/deploy?repo=https://github.com/khanhmaivan12-jpg/bo-bai-ma-soi), review the blueprint, and complete creation while signed in to the hosting account. The blueprint sets `CLIENT_ORIGIN` to `https://khanhmaivan12-jpg.github.io`. After deployment, verify `https://YOUR-SERVICE-URL/health`, copy the HTTPS service URL into `online.html`, and test a full game with five clients. A deployment link does not mean the backend is already deployed; hosting creation requires an authenticated owner action.
