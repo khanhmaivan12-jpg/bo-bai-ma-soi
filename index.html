@@ -243,10 +243,13 @@ function renderRoleDossiers(){
   const body=document.createElement("div");body.className="dossier-body";
   const title=document.createElement("h3");title.textContent=r.name;
   const desc=document.createElement("p");desc.textContent=r.description;
+  const task=document.createElement("p");task.className="dossier-task";task.textContent="NHIỆM VỤ CHÍNH: "+(r.mainTask||r.description);
+  const ability=document.createElement("p");ability.className="dossier-ability";ability.textContent="NĂNG LỰC / LUẬT: "+(r.ability||"Xem mô tả vai trò.");
+  const win=document.createElement("p");win.className="dossier-win";win.textContent="ĐIỀU KIỆN THẮNG: "+(r.winCondition||"Theo phe và luật của phòng chơi.");
   const meta=document.createElement("div");meta.className="dossier-meta";
   const priority=document.createElement("span");priority.textContent=r.nightPriority===null?"Thứ tự đêm: không có":("Ưu tiên ban đêm: "+r.nightPriority);
   const status=document.createElement("span");status.textContent=r.implemented?"Cơ chế hiện có trong bản chơi tại chỗ":"Hồ sơ tham khảo — cơ chế chưa được tích hợp";
-  meta.append(priority,status);body.append(title,desc,meta);row.append(index,body);host.append(row);
+  meta.append(priority,status);body.append(title,desc,task,ability,win,meta);row.append(index,body);host.append(row);
  });
 }
 function bindRoleCards(){
