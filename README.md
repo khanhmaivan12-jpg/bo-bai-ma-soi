@@ -24,7 +24,8 @@ SHADOW VILLAGE is a responsive browser game for desktop and mobile. The main scr
 | Individual high-resolution realistic character art | Not yet produced. The 3D figures are procedural models and the codex silhouettes are CSS illustrations |
 | Online room client | Present; requires a reachable deployed backend |
 | Backend deployment and two-phone end-to-end test | Not verified; do not assume online play is live |
-| Persistent rooms, reconnect recovery and host transfer | Not implemented; current rooms live in server memory |
+| Same-process player reconnect and private-role recovery | Implemented in code with rotating single-use reconnect tokens; live end-to-end test still required |
+| Persistent rooms across server restarts and host transfer | Not implemented; current rooms live in server memory |
 | Production release | Not ready until automated tests, deployed multiplayer and real-device testing pass |
 
 ## Run / publish
@@ -37,7 +38,7 @@ Static website: https://khanhmaivan12-jpg.github.io/bo-bai-ma-soi/
 - Render blueprint: render.yaml
 - Android deployment guide: docs/ANDROID_DEPLOY.md
 
-GitHub Pages serves only static files. For online play, deploy the backend separately and set CLIENT_ORIGIN to the exact published frontend origin. Open online.html, enter the backend URL, connect, create a room, then join from another device. This flow is not confirmed live until the backend's /health endpoint and a complete match are tested.
+GitHub Pages serves only static files. For online play, deploy the backend separately and set CLIENT_ORIGIN to the exact published frontend origin. Open online.html, enter the backend URL, connect, create a room, then share the generated invite link; when the backend URL is present, it is included in the invite. Returning players can reconnect from the same browser using a rotating single-use token and recover their private role while the same server process and room still exist. This flow is not confirmed live until the backend's /health endpoint and a complete match are tested.
 
 ## Documents
 
