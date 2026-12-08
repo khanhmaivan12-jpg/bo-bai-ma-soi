@@ -7,6 +7,7 @@ const ROLE_DEFS = {
   witch: { name: "Phù Thủy", faction: "village", nightAction: "witch" },
   hunter: { name: "Thợ Săn", faction: "village", nightAction: null },
   cupid: { name: "Thần Tình Yêu", faction: "village", nightAction: "link" },
+  villageIdiot: { name: "Thằng Ngố (Village Idiot)", faction: "village", nightAction: null },
   villager: { name: "Dân Làng", faction: "village", nightAction: null }
 };
 
@@ -35,7 +36,7 @@ function makeRoleDeck(count, selectedRoles = []) {
   if (count < 5 || count > 20) throw new Error("Số người chơi phải từ 5 đến 20.");
   const wolves = Math.max(1, Math.floor(count / 4));
   const deck = Array.from({ length: wolves }, () => "wolf");
-  const allowed = new Set(["seer", "protector", "witch", "hunter", "cupid"]);
+  const allowed = new Set(["seer", "protector", "witch", "hunter", "cupid", "villageIdiot"]);
   for (const role of selectedRoles) {
     if (!allowed.has(role)) throw new Error("Vai không được hỗ trợ trong ruleset online v1: " + role);
     deck.push(role);
@@ -92,7 +93,7 @@ function startGame(room, playerId, selectedRoles = []) {
   const shuffledPlayers = shuffle(room.players);
   room.roles = {};
   shuffledPlayers.forEach((p, i) => { room.roles[p.id] = deck[i]; });
-  room.players.forEach(p => { p.alive = true; });
+  room.players.forEach(p => { p.alive = true; p.canVote = true; p.villageIdiotRevealed = false; });
   room.status = "playing"; room.phase = "night"; room.round = 1;
   room.nightActions = {}; room.votes = {}; room.linkedPlayers = [];
   room.log.push("Ván chơi bắt đầu. Đêm 1.");
@@ -183,6 +184,7 @@ function submitVote(room, playerId, targetId) {
   if (room.status !== "playing" || room.phase !== "day") throw new Error("Hiện không phải lượt bỏ phiếu.");
   const voter = requirePlayer(room, playerId);
   if (!voter.alive) throw new Error("Người đã bị loại không thể bỏ phiếu.");
+  if (voter.canVote === false) throw new Error("Thằng Ngố đã lộ thân phận và không còn quyền bỏ phiếu theo luật này.");
   const target = requirePlayer(room, targetId);
   if (!target.alive || target.id === voter.id) throw new Error("Mục tiêu bỏ phiếu không hợp lệ.");
   room.votes[playerId] = targetId; room.stateVersion++;
@@ -196,7 +198,11 @@ function resolveVote(room, playerId) {
   const ranked = Object.entries(counts).sort((a,b) => b[1]-a[1]);
   if (ranked.length && (!ranked[1] || Number(ranked[0][1]) > Number(ranked[1][1]))) {
     const p = room.players.find(x => x.id === ranked[0][0]);
-    if (p?.alive) { p.alive = false; room.log.push(p.name + " bị loại do bỏ phiếu."); }
+    if (p?.alive && room.roles[p.id] === "villageIdiot") {
+      p.villageIdiotRevealed = true;
+      p.canVote = false;
+      room.log.push(p.name + " là Thằng Ngố (Village Idiot), được giữ lại sau khi bị bỏ phiếu nhưng mất quyền bỏ phiếu theo luật classic-v1.");
+    } else if (p?.alive) { p.alive = false; room.log.push(p.name + " bị loại do bỏ phiếu."); }
   } else room.log.push("Kết quả bỏ phiếu hòa hoặc không có phiếu; áp dụng quy tắc hòa của phòng.");
   room.votes = {};
   const win = checkWin(room);
