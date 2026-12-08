@@ -11,6 +11,8 @@ SHADOW VILLAGE is a responsive browser game for desktop and mobile. The main scr
 - **Local game:** 5–20 players, shuffled roles, private pass-and-play reveal, night action board, seer result for moderator, protection, witch save/poison, first-night Cupid pairing, linked lovers, voting, Village Idiot variant, Hunter prompt and win checks.
 - **Role codex:** eight currently configured roles with descriptions and faction/win guidance.
 - **Online lobby:** online.html retains the Socket.IO room client and now shares the new dark realistic-fantasy visual direction.
+- **Online role privacy:** the server sends each player only their own role and sends the complete role roster through a separate private event only to the moderator socket.
+- **Reconnect:** single-use reconnect tokens are stored by the server, rotated on recovery, and kept locally by the browser; room invites can include the configured backend URL.
 - **Backend:** server/ retains the Node.js + Socket.IO MVP, role assignment and server-side action validation. render.yaml is the deployment blueprint.
 - **Automated checks:** GitHub Actions validates inline JavaScript and runs the backend game-engine test suite.
 
