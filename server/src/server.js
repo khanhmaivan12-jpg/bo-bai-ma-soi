@@ -46,7 +46,7 @@ function emitPrivateRoles(room, roles) {
   for (const item of roles) {
     const p = room.players.find(x => x.id === item.playerId);
     const socketId = p && p.socketId;
-    if (socketId) io.to(socketId).emit("game:your-role", { role: item.role, roleName: item.roleName });
+    if (socketId) io.to(socketId).emit("game:your-role", { role: item.role, roleName: item.roleName, faction: engine.ROLE_DEFS[item.role]?.faction || "unknown" });
   }
 }
 function emitModeratorRoles(room) {
