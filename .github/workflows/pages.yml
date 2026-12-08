@@ -43,13 +43,14 @@ jobs:
           from pathlib import Path
           html = Path("index.html").read_text(encoding="utf-8")
           required = [
-              'id="cinematicIntro"',
-              'id="skipIntroBtn"',
-              'id="directorPanel"',
-              'function saveLocalGame()',
-              'function restoreLocalGame()',
-              'id="roleReveal"',
-              'id="advancePhaseBtn"',
+              'id="world3d"',
+              'function scene3D()',
+              'function startDeal()',
+              'id="setupModal"',
+              'id="revealModal"',
+              'id="gameModal"',
+              'id="roleGrid"',
+              'id="startLocal"',
               'href="online.html"',
           ]
           missing = [item for item in required if item not in html]
