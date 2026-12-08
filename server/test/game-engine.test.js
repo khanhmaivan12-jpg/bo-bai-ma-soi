@@ -147,6 +147,7 @@ test("Village Idiot survives being voted out but loses voting rights in classic-
   assert.equal(idiot.alive, true);
   assert.equal(idiot.canVote, false);
   assert.equal(idiot.villageIdiotRevealed, true);
+  room.phase = "day"; // Test the voting restriction during a valid voting phase.
   assert.throws(() => engine.submitVote(room, idiot.id, voters[0].id), /không còn quyền bỏ phiếu/);
 });
 
