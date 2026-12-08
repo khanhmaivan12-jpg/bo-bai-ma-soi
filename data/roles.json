@@ -4,7 +4,7 @@
     "name": "Dân Làng",
     "faction": "village",
     "nightPriority": null,
-    "image": "assets/roles/villager.svg",
+    "image": "villager.svg",
     "description": "Không có kỹ năng đặc biệt vào ban đêm. Thảo luận và bỏ phiếu tìm ra phe Ma Sói vào ban ngày.",
     "implemented": true
   },
@@ -13,7 +13,7 @@
     "name": "Tiên Tri",
     "faction": "village",
     "nightPriority": 2,
-    "image": "assets/roles/seer.svg",
+    "image": "seer.svg",
     "description": "Mỗi đêm thức dậy chọn 1 người chơi để soi phe hoặc vai trò.",
     "implemented": true
   },
@@ -22,7 +22,7 @@
     "name": "Bảo Vệ",
     "faction": "village",
     "nightPriority": 1,
-    "image": "assets/roles/protector.svg",
+    "image": "protector.svg",
     "description": "Mỗi đêm chọn 1 người để bảo vệ khỏi đòn tấn công của Ma Sói (không bảo vệ trùng 1 người 2 đêm liên tiếp).",
     "implemented": true
   },
@@ -31,7 +31,7 @@
     "name": "Phù Thủy",
     "faction": "village",
     "nightPriority": 4,
-    "image": "assets/roles/witch.svg",
+    "image": "witch.svg",
     "description": "Sở hữu 1 bình cứu và 1 bình độc dùng được tối đa 1 lần mỗi loại trong suốt ván đấu.",
     "implemented": true
   },
@@ -40,7 +40,7 @@
     "name": "Thợ Săn",
     "faction": "village",
     "nightPriority": null,
-    "image": "assets/roles/hunter.svg",
+    "image": "hunter.svg",
     "description": "Khi bị loại (do Sói cắn hoặc bị treo cổ), được quyền bắn kéo theo 1 người chơi khác.",
     "implemented": true
   },
@@ -49,7 +49,7 @@
     "name": "Cupid",
     "faction": "village",
     "nightPriority": 0,
-    "image": "assets/roles/cupid.svg",
+    "image": "cupid.svg",
     "description": "Đêm đầu tiên chọn 2 người trở thành cặp đôi; nếu 1 người chết thì người kia cũng chết theo.",
     "implemented": true
   },
@@ -112,7 +112,7 @@
     "name": "Ma Sói",
     "faction": "werewolf",
     "nightPriority": 3,
-    "image": "assets/roles/wolf.svg",
+    "image": "wolf.svg",
     "description": "Thức dậy vào ban đêm cùng phe Sói để thống nhất chọn 1 mục tiêu tấn công.",
     "implemented": true
   },
@@ -166,7 +166,7 @@
     "name": "Kẻ Chán Đời",
     "faction": "neutral",
     "nightPriority": null,
-    "image": "assets/roles/idiot.svg",
+    "image": "idiot.svg",
     "description": "Giành chiến thắng riêng nếu thuyết phục được dân làng bỏ phiếu treo cổ mình.",
     "implemented": false
   },
