@@ -134,3 +134,26 @@ test("a tied daytime vote eliminates nobody and advances to the next night", () 
   assert.equal(result.phase, "night");
   assert.equal(result.round, 2);
 });
+
+
+test("Village Idiot survives being voted out but loses voting rights in classic-v1", () => {
+  const { room, host } = fillRoom(8);
+  engine.startGame(room, host.id, ["villageIdiot"]);
+  const idiot = room.players.find(p => room.roles[p.id] === "villageIdiot");
+  const voters = room.players.filter(p => p.id !== idiot.id).slice(0, 3);
+  room.phase = "day";
+  room.votes = Object.fromEntries(voters.map(p => [p.id, idiot.id]));
+  engine.resolveVote(room, host.id);
+  assert.equal(idiot.alive, true);
+  assert.equal(idiot.canVote, false);
+  assert.equal(idiot.villageIdiotRevealed, true);
+  assert.throws(() => engine.submitVote(room, idiot.id, voters[0].id), /không còn quyền bỏ phiếu/);
+});
+
+test("Village Idiot remains a village role and is only publicly revealed after game end", () => {
+  const { room, host } = fillRoom(8);
+  engine.startGame(room, host.id, ["villageIdiot"]);
+  const idiot = room.players.find(p => room.roles[p.id] === "villageIdiot");
+  assert.equal(engine.privateRole(room, idiot.id).faction, "village");
+  assert.equal(engine.publicRoom(room).revealedRoles, undefined);
+});
