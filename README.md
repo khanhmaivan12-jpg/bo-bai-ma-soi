@@ -14,7 +14,7 @@ SHADOW VILLAGE is a responsive browser game for desktop and mobile. The main scr
 - **Online role privacy:** the server sends each player only their own role and sends the complete role roster through a separate private event only to the moderator socket.
 - **Reconnect:** single-use reconnect tokens are stored by the server, rotated on recovery, and kept locally by the browser; room invites can include the configured backend URL.
 - **Backend:** server/ retains the Node.js + Socket.IO MVP, role assignment and server-side action validation. render.yaml is the deployment blueprint.
-- **Automated checks:** GitHub Actions validates inline JavaScript and runs the backend game-engine test suite.
+- **Automated checks:** GitHub Actions validates inline JavaScript and runs unit plus Socket.IO integration tests for role privacy, host-only role roster delivery, reconnect recovery, and single-use token rotation.
 
 ## Honest status and limitations
 
@@ -26,7 +26,7 @@ SHADOW VILLAGE is a responsive browser game for desktop and mobile. The main scr
 | Individual high-resolution realistic character art | Not yet produced. The 3D figures are procedural models and the codex silhouettes are CSS illustrations |
 | Online room client | Present; requires a reachable deployed backend |
 | Backend deployment and two-phone end-to-end test | Not verified; do not assume online play is live |
-| Same-process player reconnect and private-role recovery | Implemented in code with rotating single-use reconnect tokens; live end-to-end test still required |
+| Same-process player reconnect and private-role recovery | Implemented in code; integration test added, but passing CI result and live public backend still need verification |
 | Persistent rooms across server restarts and host transfer | Not implemented; current rooms live in server memory |
 | Production release | Not ready until automated tests, deployed multiplayer and real-device testing pass |
 
