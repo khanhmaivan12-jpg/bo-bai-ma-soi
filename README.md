@@ -34,7 +34,7 @@ Two play modes are planned:
 | Complete individual 4K role-art library | Not complete; requires a separate asset-production pass |
 | Production release validation | Not complete; see docs/ROADMAP.md |
 
-## Open the app
+## Latest implementation update\n\n- Root `index.html` remains the main one-device game console and role-card library; it now also includes a separate gallery of eight standalone full-body SVG role illustrations under `assets/roles/`.\n- New role illustrations: Wolf, Seer, Protector, Witch, Hunter, Cupid, Village Idiot (Thằng Ngố), and Villager. Each illustration is an individual SVG file, not a collage. These are starter vector illustrations, not final 4K character art.\n- Android deployment walkthrough: [docs/ANDROID_DEPLOY.md](docs/ANDROID_DEPLOY.md).\n\n## Open the app
 
 Expected GitHub Pages URL:
 https://khanhmaivan12-jpg.github.io/bo-bai-ma-soi/
