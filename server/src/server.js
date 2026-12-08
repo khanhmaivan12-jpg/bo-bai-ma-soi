@@ -49,6 +49,18 @@ function emitPrivateRoles(room, roles) {
     if (socketId) io.to(socketId).emit("game:your-role", { role: item.role, roleName: item.roleName });
   }
 }
+function emitModeratorRoles(room) {
+  const host = room.players.find(p => p.id === room.hostPlayerId);
+  if (!host?.socketId || room.status === "ended") return;
+  const assignments = room.players.map(p => ({
+    playerId: p.id,
+    playerName: p.name,
+    role: room.roles[p.id],
+    roleName: engine.ROLE_DEFS[room.roles[p.id]]?.name || "Chưa rõ",
+    faction: engine.ROLE_DEFS[room.roles[p.id]]?.faction || "unknown"
+  }));
+  io.to(host.socketId).emit("game:moderator-roles", { assignments });
+}
 function safeError(socket, error) {
   socket.emit("app:error", { message: String(error?.message || "Có lỗi xảy ra.") });
 }
@@ -119,6 +131,7 @@ io.on("connection", socket => {
       socket.emit("room:joined", { code: room.code, playerId: player.id, reconnectToken: nextToken, restored: true });
       const privateRole = engine.privateRole(room, player.id);
       if (privateRole && room.status !== "ended") socket.emit("game:your-role", privateRole);
+      if (player.id === room.hostPlayerId) emitModeratorRoles(room);
       emitRoom(room);
     } catch (e) { safeError(socket, e); }
   });
@@ -127,6 +140,7 @@ io.on("connection", socket => {
       const { session, room } = roomOf(socket);
       const roles = engine.startGame(room, session.playerId, Array.isArray(payload?.roles) ? payload.roles : []);
       emitPrivateRoles(room, roles);
+      emitModeratorRoles(room);
       emitRoom(room);
       io.to(room.code).emit("game:event", { message: "Ván chơi bắt đầu. Mỗi người kiểm tra vai riêng trên thiết bị của mình." });
     } catch (e) { safeError(socket, e); }
