@@ -105,7 +105,7 @@ Người chơi 8</textarea></div>
       <label class="role-option"><input type="checkbox" value="elder"> 🛡️ Già Làng</label>
       <label class="role-option"><input type="checkbox" value="guard"> ✨ Người Gác Đêm</label>
       <label class="role-option"><input type="checkbox" value="whiteWolf"> 🐺 Sói Trắng</label>
-      <label class="role-option"><input type="checkbox" value="alphaWolf"> 👑 Sói Đầu Đàn</label>
+      <label class="role-option"><input type="checkbox" value="alphaWolf"> 👑 Sói Đầu Đàn</label>\n      <label class="role-option"><input type="checkbox" value="villageIdiot"> 🤪 Thằng Ngố (Village Idiot)</label>
     </div>
     <p class="game-hint">Vai Ma Sói cơ bản sẽ được thêm tự động. Vai đặc biệt được chọn tối đa một lần; chỗ còn lại là Dân Làng. Luật vai có thể tùy chỉnh theo nhóm, quản trò cần công bố luật trước khi bắt đầu.</p>
     <div class="game-actions"><button class="action-btn primary" id="createGameBtn">🎴 Tạo ván và xáo bài</button><button class="action-btn" id="randomNamesBtn">Tạo tên mẫu</button></div>
@@ -219,7 +219,7 @@ cupid:{name:'Thần Tình Yêu',emoji:'💘',faction:'Vai đặc biệt',desc:'C
 littleGirl:{name:'Cô Bé',emoji:'🌙',faction:'Phe Dân Làng',desc:'Vai quan sát ban đêm theo luật phiên bản mà quản trò công bố.'},
 elder:{name:'Già Làng',emoji:'🛡️',faction:'Phe Dân Làng',desc:'Vai đặc biệt; số lần chịu đòn hoặc hiệu ứng tùy luật bàn chơi.'},
 guard:{name:'Người Gác Đêm',emoji:'✨',faction:'Phe Dân Làng',desc:'Vai bảo hộ bổ sung; quản trò cần thống nhất mục tiêu và giới hạn trước ván.'},
-villager:{name:'Dân Làng',emoji:'🏡',faction:'Phe Dân Làng',desc:'Thảo luận, phân tích và bỏ phiếu để tìm ra Ma Sói.'}
+villageIdiot:{name:'Thằng Ngố (Village Idiot)',emoji:'🤪',faction:'Phe Dân Làng',desc:'Theo biến thể classic-v1 này, nếu bị bỏ phiếu loại, Thằng Ngố lộ thân phận và được ở lại nhưng mất quyền bỏ phiếu. Hãy công bố luật trước khi chơi.'},\nvillager:{name:'Dân Làng',emoji:'🏡',faction:'Phe Dân Làng',desc:'Thảo luận, phân tích và bỏ phiếu để tìm ra Ma Sói.'}
 };
 function setPane(id){tabs.forEach(t=>t.classList.toggle('active',t.dataset.pane===id));panes.forEach(p=>$(p).hidden=p!==id)}
 tabs.forEach(t=>t.addEventListener('click',()=>setPane(t.dataset.pane)));
