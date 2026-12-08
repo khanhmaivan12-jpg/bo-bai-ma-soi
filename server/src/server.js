@@ -15,6 +15,18 @@ const PORT = Number(process.env.PORT || 3000);
 const rooms = new Map();
 const socketSessions = new Map();
 const joinAttempts = new Map();
+const reconnectTokens = new Map();
+
+function issueReconnectToken(code, playerId) {
+  const token = crypto.randomBytes(32).toString("base64url");
+  reconnectTokens.set(token, { code, playerId, createdAt: Date.now() });
+  return token;
+}
+function removeRoomTokens(code) {
+  for (const [token, session] of reconnectTokens) {
+    if (session.code === code) reconnectTokens.delete(token);
+  }
+}
 
 app.disable("x-powered-by");
 app.use(express.json({ limit: "20kb" }));
@@ -57,7 +69,8 @@ io.on("connection", socket => {
       rooms.set(room.code, room);
       socketSessions.set(socket.id, { code: room.code, playerId: host.id });
       socket.join(room.code);
-      socket.emit("room:created", { code: room.code, playerId: host.id, reconnectToken: crypto.randomBytes(24).toString("base64url") });
+      const reconnectToken = issueReconnectToken(room.code, host.id);
+      socket.emit("room:created", { code: room.code, playerId: host.id, reconnectToken });
       emitRoom(room);
     } catch (e) { safeError(socket, e); }
   });
@@ -71,7 +84,41 @@ io.on("connection", socket => {
       player.socketId = socket.id;
       socketSessions.set(socket.id, { code, playerId: player.id });
       socket.join(code);
-      socket.emit("room:joined", { code, playerId: player.id });
+      const reconnectToken = issueReconnectToken(code, player.id);
+      socket.emit("room:joined", { code, playerId: player.id, reconnectToken, restored: false });
+      emitRoom(room);
+    } catch (e) { safeError(socket, e); }
+  });
+  socket.on("room:reconnect", (payload = {}) => {
+    try {
+      const token = String(payload.reconnectToken || "");
+      const saved = reconnectTokens.get(token);
+      if (!saved) throw new Error("Phiên khôi phục không hợp lệ hoặc đã hết hạn. Hãy tham gia lại bằng mã phòng.");
+      const room = rooms.get(saved.code);
+      const player = room && room.players.find(p => p.id === saved.playerId);
+      if (!room || !player) {
+        reconnectTokens.delete(token);
+        throw new Error("Phòng hoặc người chơi không còn tồn tại. Hãy tham gia lại bằng mã phòng.");
+      }
+      const oldSocketId = player.socketId;
+      if (oldSocketId && oldSocketId !== socket.id) {
+        const oldSocket = io.sockets.sockets.get(oldSocketId);
+        socketSessions.delete(oldSocketId);
+        if (oldSocket) {
+          oldSocket.emit("app:error", { message: "Phiên người chơi đã được khôi phục trên kết nối khác." });
+          oldSocket.disconnect(true);
+        }
+      }
+      reconnectTokens.delete(token);
+      const nextToken = issueReconnectToken(room.code, player.id);
+      player.socketId = socket.id;
+      player.connected = true;
+      room.stateVersion++;
+      socketSessions.set(socket.id, { code: room.code, playerId: player.id });
+      socket.join(room.code);
+      socket.emit("room:joined", { code: room.code, playerId: player.id, reconnectToken: nextToken, restored: true });
+      const privateRole = engine.privateRole(room, player.id);
+      if (privateRole && room.status !== "ended") socket.emit("game:your-role", privateRole);
       emitRoom(room);
     } catch (e) { safeError(socket, e); }
   });
@@ -138,7 +185,7 @@ io.on("connection", socket => {
 });
 setInterval(() => {
   const cutoff = Date.now() - 6 * 60 * 60 * 1000;
-  for (const [code, room] of rooms) if (room.createdAt < cutoff) rooms.delete(code);
+  for (const [code, room] of rooms) if (room.createdAt < cutoff) { rooms.delete(code); removeRoomTokens(code); }
 }, 60_000).unref();
 
 httpServer.listen(PORT, "0.0.0.0", () => {
