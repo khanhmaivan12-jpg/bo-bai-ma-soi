@@ -31,7 +31,7 @@ Server → client:
 
 ## Automated verification
 
-`npm test` runs the game-engine unit tests and a local Socket.IO integration test. The integration test creates a temporary backend process, joins five clients, checks that each receives a private role, checks that only the host receives the full role roster, then verifies reconnect restoration and single-use token rotation. A passing test run must still be confirmed in GitHub Actions before treating it as verified.
+`npm test` runs the game-engine unit tests and a local Socket.IO integration test. The integration test creates a temporary backend process, joins five clients, checks private role delivery and host-only role roster delivery, verifies reconnect restoration and single-use token rotation, then automatically plays one complete five-player match through night actions, a private seer result, voting and victory. A passing test run must still be confirmed in GitHub Actions before treating it as verified.
 
 ## Current limitations
 - Rooms are held in memory and are lost on server restart or sleeping free instances.
