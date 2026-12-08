@@ -6,7 +6,10 @@
     "nightPriority": null,
     "image": "villager.svg",
     "description": "Không có kỹ năng đặc biệt vào ban đêm. Thảo luận và bỏ phiếu tìm ra phe Ma Sói vào ban ngày.",
-    "implemented": true
+    "implemented": true,
+    "mainTask": "Thảo luận ban ngày, phân tích lời khai và bỏ phiếu tìm Ma Sói.",
+    "winCondition": "Phe Dân thắng khi tất cả Ma Sói bị loại.",
+    "ability": "Không có hành động ban đêm."
   },
   {
     "id": "seer",
@@ -15,7 +18,10 @@
     "nightPriority": 2,
     "image": "seer.svg",
     "description": "Mỗi đêm thức dậy chọn 1 người chơi để soi phe hoặc vai trò.",
-    "implemented": true
+    "implemented": true,
+    "mainTask": "Mỗi đêm chọn một người để kiểm tra phe theo luật phòng.",
+    "winCondition": "Thắng cùng phe Dân.",
+    "ability": "Kết quả soi chỉ gửi riêng cho Tiên Tri."
   },
   {
     "id": "bodyguard",
@@ -24,7 +30,10 @@
     "nightPriority": 1,
     "image": "protector.svg",
     "description": "Mỗi đêm chọn 1 người để bảo vệ khỏi đòn tấn công của Ma Sói (không bảo vệ trùng 1 người 2 đêm liên tiếp).",
-    "implemented": true
+    "implemented": true,
+    "mainTask": "Mỗi đêm chọn một người bảo vệ khỏi đòn Sói.",
+    "winCondition": "Thắng cùng phe Dân.",
+    "ability": "Luật mặc định: không bảo vệ cùng một người hai đêm liên tiếp."
   },
   {
     "id": "witch",
@@ -33,7 +42,10 @@
     "nightPriority": 4,
     "image": "witch.svg",
     "description": "Sở hữu 1 bình cứu và 1 bình độc dùng được tối đa 1 lần mỗi loại trong suốt ván đấu.",
-    "implemented": true
+    "implemented": true,
+    "mainTask": "Quyết định dùng bình cứu mục tiêu bị Sói tấn công hoặc dùng bình độc lên một người.",
+    "winCondition": "Thắng cùng phe Dân.",
+    "ability": "Luật mặc định: mỗi bình dùng tối đa một lần mỗi ván; cần cấu hình rõ thời điểm dùng."
   },
   {
     "id": "hunter",
@@ -42,7 +54,10 @@
     "nightPriority": null,
     "image": "hunter.svg",
     "description": "Khi bị loại (do Sói cắn hoặc bị treo cổ), được quyền bắn kéo theo 1 người chơi khác.",
-    "implemented": true
+    "implemented": true,
+    "mainTask": "Khi bị loại, chọn một người để bắn nếu điều kiện kích hoạt cho phép.",
+    "winCondition": "Thắng cùng phe Dân.",
+    "ability": "Cần hoàn thiện luồng chọn mục tiêu sau khi chết và quy tắc tương tác."
   },
   {
     "id": "cupid",
@@ -51,7 +66,10 @@
     "nightPriority": 0,
     "image": "cupid.svg",
     "description": "Đêm đầu tiên chọn 2 người trở thành cặp đôi; nếu 1 người chết thì người kia cũng chết theo.",
-    "implemented": true
+    "implemented": true,
+    "mainTask": "Trong đêm đầu, ghép hai người thành đôi tình yêu.",
+    "winCondition": "Theo luật phổ biến, thắng cùng phe của mình; nếu cặp đôi khác phe, có thể áp dụng điều kiện thắng riêng khi họ là hai người sống cuối cùng.",
+    "ability": "Một người trong đôi chết thì người còn lại chết theo; điều kiện thắng riêng cần được bật rõ trong cấu hình."
   },
   {
     "id": "elder",
@@ -60,7 +78,10 @@
     "nightPriority": null,
     "image": null,
     "description": "Có thêm mạng bảo hộ khi bị Sói cắn lần đầu (tùy biến thể luật có thể mất năng lực nếu dân làng treo cổ nhầm).",
-    "implemented": false
+    "implemented": false,
+    "mainTask": "Sống sót trước đòn Sói đầu tiên nhờ một mạng bổ sung.",
+    "winCondition": "Thắng cùng phe Dân.",
+    "ability": "Mất năng lực khi nào và có bị treo cổ loại ngay hay không phải được xác định theo biến thể."
   },
   {
     "id": "half_wolf",
@@ -69,7 +90,10 @@
     "nightPriority": null,
     "image": null,
     "description": "Mang dòng máu lai đặc biệt, có thể hiển thị kết quả soi đặc thù hoặc cơ chế biến đổi tùy luật chơi.",
-    "implemented": false
+    "implemented": false,
+    "mainTask": "Vai lai cần được định nghĩa rõ: theo phe Dân ban đầu hay biến đổi phe theo một sự kiện.",
+    "winCondition": "Theo phe cuối cùng sau khi áp dụng luật biến đổi đã chọn.",
+    "ability": "Chưa kích hoạt vì có nhiều biến thể khác nhau."
   },
   {
     "id": "mayor",
@@ -78,7 +102,10 @@
     "nightPriority": null,
     "image": null,
     "description": "Có quyền lực biểu quyết đặc biệt hoặc phiếu bầu có trọng số cao hơn vào ban ngày.",
-    "implemented": false
+    "implemented": false,
+    "mainTask": "Tạo ảnh hưởng lên kết quả bỏ phiếu ban ngày.",
+    "winCondition": "Thắng theo phe được phân công, thường là phe Dân.",
+    "ability": "Cần chọn một quy tắc duy nhất, ví dụ phiếu có trọng số hoặc quyền phá hòa."
   },
   {
     "id": "little_girl",
@@ -87,7 +114,10 @@
     "nightPriority": 3,
     "image": null,
     "description": "Có thể hé mắt quan sát vào ban đêm nhưng đối mặt rủi ro bị phát hiện nếu Sói để ý.",
-    "implemented": false
+    "implemented": false,
+    "mainTask": "Có thể quan sát ban đêm theo một biến thể luật có rủi ro bị Sói phát hiện.",
+    "winCondition": "Thắng cùng phe Dân.",
+    "ability": "Cần định nghĩa cách quan sát và điều kiện bị phát hiện trước khi kích hoạt."
   },
   {
     "id": "knight",
@@ -96,7 +126,10 @@
     "nightPriority": null,
     "image": null,
     "description": "Chiến binh bảo vệ làng với khả năng phản kháng hoặc hỗ trợ phòng thủ tùy biến thể luật.",
-    "implemented": false
+    "implemented": false,
+    "mainTask": "Sử dụng năng lực đối đầu hoặc bảo vệ theo luật Hiệp Sĩ đã chọn.",
+    "winCondition": "Thắng cùng phe Dân.",
+    "ability": "Tên vai có nhiều biến thể; cần chốt một bộ luật trước khi đưa vào ván chính thức."
   },
   {
     "id": "spirit_medium",
@@ -105,7 +138,10 @@
     "nightPriority": 5,
     "image": null,
     "description": "Kết nối tâm linh để nắm bắt thông tin liên quan đến người đã bị loại hoặc linh hồn.",
-    "implemented": false
+    "implemented": false,
+    "mainTask": "Nhận thông tin liên quan người đã bị loại hoặc linh hồn.",
+    "winCondition": "Thắng cùng phe Dân.",
+    "ability": "Cần xác định thông tin nào được tiết lộ và vào đêm nào."
   },
   {
     "id": "werewolf",
@@ -114,7 +150,10 @@
     "nightPriority": 3,
     "image": "wolf.svg",
     "description": "Thức dậy vào ban đêm cùng phe Sói để thống nhất chọn 1 mục tiêu tấn công.",
-    "implemented": true
+    "implemented": true,
+    "mainTask": "Cùng phe Sói thống nhất mục tiêu tấn công mỗi đêm.",
+    "winCondition": "Phe Sói thắng khi đạt điều kiện áp đảo hoặc cân bằng số lượng theo luật phòng.",
+    "ability": "Mục tiêu phải được chốt theo cơ chế biểu quyết Sói."
   },
   {
     "id": "alpha_wolf",
@@ -123,7 +162,10 @@
     "nightPriority": 3,
     "image": null,
     "description": "Thủ lĩnh phe Sói, dẫn dắt việc chọn mục tiêu và có thêm quyền năng đặc biệt cho phe Sói.",
-    "implemented": false
+    "implemented": false,
+    "mainTask": "Điều phối phe Sói và sử dụng năng lực thủ lĩnh nếu cấu hình bật.",
+    "winCondition": "Thắng cùng phe Sói.",
+    "ability": "Năng lực bổ sung chưa kích hoạt; không được tính là vai chơi chính thức."
   },
   {
     "id": "wolf_seer",
@@ -132,7 +174,10 @@
     "nightPriority": 2,
     "image": null,
     "description": "Thành viên phe Sói có khả năng soi vai trò của người chơi khác vào ban đêm.",
-    "implemented": false
+    "implemented": false,
+    "mainTask": "Soi thông tin về vai trò của một người chơi vào ban đêm.",
+    "winCondition": "Thắng cùng phe Sói.",
+    "ability": "Cần quy định kết quả soi và giới hạn tần suất."
   },
   {
     "id": "cursed_wolf",
@@ -141,7 +186,10 @@
     "nightPriority": 3,
     "image": null,
     "description": "Có khả năng nguyền hoặc biến đổi mục tiêu thay vì chỉ tấn công tiêu diệt thông thường.",
-    "implemented": false
+    "implemented": false,
+    "mainTask": "Áp dụng lời nguyền hoặc hiệu ứng biến đổi lên mục tiêu theo luật đã chọn.",
+    "winCondition": "Thắng cùng phe Sói.",
+    "ability": "Cần xác định hiệu ứng, thời điểm và cách hóa giải trước khi kích hoạt."
   },
   {
     "id": "wolf_cub",
@@ -150,7 +198,10 @@
     "nightPriority": 3,
     "image": null,
     "description": "Nếu Sói Con bị loại, đêm tiếp theo phe Sói được quyền tấn công thêm mục tiêu.",
-    "implemented": false
+    "implemented": false,
+    "mainTask": "Tham gia phe Sói; khi Sói Con bị loại, có thể kích hoạt đòn tấn công bổ sung theo luật.",
+    "winCondition": "Thắng cùng phe Sói.",
+    "ability": "Đòn bổ sung cần được xác định rõ thời điểm và số lần."
   },
   {
     "id": "shadow_wolf",
@@ -159,7 +210,10 @@
     "nightPriority": 3,
     "image": null,
     "description": "Hoạt động bí ẩn trong bóng tối, gây khó khăn cho việc điều tra hoặc nhận diện của phe Dân.",
-    "implemented": false
+    "implemented": false,
+    "mainTask": "Tạo hiệu ứng che giấu hoặc gây nhiễu thông tin điều tra theo luật đã chọn.",
+    "winCondition": "Thắng cùng phe Sói.",
+    "ability": "Chưa kích hoạt vì hiệu ứng chưa được chốt."
   },
   {
     "id": "tanner",
@@ -168,7 +222,10 @@
     "nightPriority": null,
     "image": "idiot.svg",
     "description": "Giành chiến thắng riêng nếu thuyết phục được dân làng bỏ phiếu treo cổ mình.",
-    "implemented": false
+    "implemented": false,
+    "mainTask": "Đánh lạc hướng để bị dân làng bỏ phiếu loại.",
+    "winCondition": "Thắng riêng nếu bị treo cổ theo luật Kẻ Chán Đời đã chọn.",
+    "ability": "Vai trung lập; không tự động thắng khi bị Sói giết."
   },
   {
     "id": "wild_child",
@@ -177,7 +234,10 @@
     "nightPriority": 0,
     "image": null,
     "description": "Đêm đầu chọn 1 thần tượng; nếu thần tượng bị loại, chuyển sang phe Ma Sói.",
-    "implemented": false
+    "implemented": false,
+    "mainTask": "Đêm đầu chọn một người làm thần tượng.",
+    "winCondition": "Theo phe được quy định sau khi thần tượng bị loại.",
+    "ability": "Luật phổ biến: nếu thần tượng chết, Kẻ Hoang Dã chuyển sang phe Sói."
   },
   {
     "id": "angel",
@@ -186,7 +246,10 @@
     "nightPriority": null,
     "image": null,
     "description": "Nhân vật mang yếu tố che chở, ban phước hoặc điều kiện thắng đặc thù theo cấu hình ván.",
-    "implemented": false
+    "implemented": false,
+    "mainTask": "Đạt điều kiện thắng đặc biệt được cấu hình cho Thiên Thần.",
+    "winCondition": "Cần chốt rõ điều kiện thắng trước khi bật vai.",
+    "ability": "Có nhiều biến thể; hiện chỉ là hồ sơ tham khảo."
   },
   {
     "id": "detective",
@@ -195,7 +258,10 @@
     "nightPriority": 2,
     "image": null,
     "description": "Điều tra manh mối hoặc so sánh mối liên hệ giữa hai người chơi theo luật của phòng.",
-    "implemented": false
+    "implemented": false,
+    "mainTask": "Điều tra người chơi hoặc so sánh thông tin để tìm manh mối.",
+    "winCondition": "Thắng cùng phe Dân.",
+    "ability": "Cần xác định chính xác câu hỏi điều tra và số lần sử dụng."
   },
   {
     "id": "troublemaker",
@@ -204,7 +270,10 @@
     "nightPriority": null,
     "image": null,
     "description": "Tạo biến số, đánh lạc hướng hoặc xáo trộn nhịp thảo luận và bỏ phiếu trong ván.",
-    "implemented": false
+    "implemented": false,
+    "mainTask": "Tạo một biến cố làm thay đổi tình huống hoặc lựa chọn trong ván.",
+    "winCondition": "Theo phe được chỉ định trong cấu hình.",
+    "ability": "Cần chốt một hiệu ứng cụ thể để tránh thay đổi luật giữa ván."
   },
   {
     "id": "reviver",
@@ -213,6 +282,9 @@
     "nightPriority": 5,
     "image": null,
     "description": "Có khả năng đưa người chơi đã bị loại quay trở lại ván đấu theo điều kiện riêng.",
-    "implemented": false
+    "implemented": false,
+    "mainTask": "Đưa một người đã bị loại trở lại ván nếu thỏa điều kiện.",
+    "winCondition": "Thắng cùng phe Dân theo luật đề xuất.",
+    "ability": "Cần giới hạn số lần hồi sinh, thời điểm và xử lý thông tin vai trò."
   }
 ]
