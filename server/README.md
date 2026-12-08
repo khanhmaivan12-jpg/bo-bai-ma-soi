@@ -29,6 +29,10 @@ Server → client:
 - `game:moderator-roles` — complete role roster sent only to the moderator/host socket; never broadcast it to the room
 - `game:action-accepted`, `game:event`, `app:error`
 
+## Automated verification
+
+`npm test` runs the game-engine unit tests and a local Socket.IO integration test. The integration test creates a temporary backend process, joins five clients, checks that each receives a private role, checks that only the host receives the full role roster, then verifies reconnect restoration and single-use token rotation. A passing test run must still be confirmed in GitHub Actions before treating it as verified.
+
 ## Current limitations
 - Rooms are held in memory and are lost on server restart or sleeping free instances.
 - Reconnect tokens are now verified server-side, single-use, rotated on successful recovery, and removed when the room expires. The browser stores the token locally and requests its private role again after reconnect.
