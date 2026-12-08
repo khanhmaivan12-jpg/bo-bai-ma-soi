@@ -51,7 +51,7 @@ jobs:
               'id="gameModal"',
               'id="roleGrid"',
               'id="startLocal"',
-              'href="online.html"',
+              'location.href="online.html"',
           ]
           missing = [item for item in required if item not in html]
           if missing:
