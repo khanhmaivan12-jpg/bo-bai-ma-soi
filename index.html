@@ -73,7 +73,7 @@ $("confirmReveal").onclick=()=>{revealIndex++;showNextReveal()};
 function alive(){return game.players.filter(p=>p.alive)}
 function getP(id){return game.players.find(p=>p.id===id)}
 function fillSelect(id,players,placeholder,exclude){const s=$(id),old=s.value;s.replaceChildren();const o=document.createElement("option");o.value="";o.textContent=placeholder;s.append(o);players.filter(p=>!exclude||!exclude.includes(p.id)).forEach(p=>{const op=document.createElement("option");op.value=p.id;op.textContent=p.name+(p.alive?"":" · đã bị loại");s.append(op)});if([...s.options].some(o=>o.value===old))s.value=old}
-function renderPlayers(){const el=$("playerList");el.replaceChildren();game.players.forEach(p=>{const row=document.createElement("div");row.className="player-item"+(p.alive?"":" dead");const n=document.createElement("span");n.textContent=p.name;const state=document.createElement("span");state.className=p.alive?"alive":"dead-label";state.textContent=p.alive?"CÒN SỐNG":"ĐÃ LOẠI";row.append(n,state);el.append(row)})}
+function renderPlayers(){const el=$("playerList");el.replaceChildren();game.players.forEach(p=>{const row=document.createElement("div");row.className="player-item"+(p.alive?"":" dead");const n=document.createElement("span");n.textContent=p.name;const state=document.createElement("span");state.className=p.alive?"alive":"dead-label";state.textContent=p.alive?"CÒN SỐNG":"ĐÃ LOẠI";row.append(n,state);if(game.phase==="ended"){const role=document.createElement("small");role.style.color=roleDefs[p.role].color;role.textContent=roleDefs[p.role].name;row.append(role)}el.append(row)})}
 function renderGame(){
  $("gamePhase").textContent="VÒNG "+String(game.round).padStart(2,"0")+" · "+(game.phase==="night"?"BAN ĐÊM":game.phase==="day"?"BAN NGÀY · BỎ PHIẾU":"KẾT THÚC");
  $("gameTitle").textContent=game.phase==="ended"?"Kết quả cuối cùng":"Bàn điều phối của quản trò";
@@ -92,6 +92,7 @@ function renderGame(){
  renderLog();
 }
 function winCheck(){const a=alive(),wolves=a.filter(p=>p.role==="wolf").length,others=a.length-wolves;if(wolves===0){game.winner="village";game.phase="ended";sayLog("Tất cả Ma Sói đã bị loại. Phe Dân chiến thắng.");return true}if(wolves>=others){game.winner="wolf";game.phase="ended";sayLog("Số Ma Sói còn sống đã bằng hoặc vượt số người còn lại. Phe Sói chiến thắng.");return true}return false}
+function hasLivingRole(role){return alive().some(p=>p.role===role)}
 function removePlayer(p,reason,deadSet){if(!p||!p.alive)return;p.alive=false;deadSet.add(p.id);sayLog(p.name+" bị loại ("+reason+").")}
 function applyDeaths(initial,reason){
  const deaths=new Set(initial);
@@ -102,14 +103,20 @@ function applyDeaths(initial,reason){
 }
 $("resolveNight").onclick=()=>{
  if(game.phase!=="night")return;
- const wolf=$("wolfTarget").value,protect=$("protectTarget").value,seer=$("seerTarget").value,witch=$("witchAction").value,poison=$("poisonTarget").value,loverA=$("loverA").value,loverB=$("loverB").value;
+ const wolf=$("wolfTarget").value,rawProtect=$("protectTarget").value,rawSeer=$("seerTarget").value,rawWitch=$("witchAction").value,poison=$("poisonTarget").value,loverA=$("loverA").value,loverB=$("loverB").value;
+ const protect=hasLivingRole("protector")?rawProtect:"",seer=hasLivingRole("seer")?rawSeer:"",witch=hasLivingRole("witch")?rawWitch:"none",cupidActive=hasLivingRole("cupid");
  if(!wolf){setStatus("voteStatus","Hãy chọn mục tiêu của Sói.","error");return}
- if(game.nightCount===0&&($("loverA").value||$("loverB").value)){if(!loverA||!loverB||loverA===loverB){setStatus("voteStatus","Thần Tình Yêu cần chọn hai người khác nhau.","error");return}game.lovers=[loverA,loverB];sayLog("Thần Tình Yêu đã ghép đôi hai người (thông tin riêng cho quản trò).")}
+ if(hasLivingRole("protector")&&!protect){setStatus("voteStatus","Bảo Vệ còn sống: hãy chọn một người để bảo vệ.","error");return}
+ if(hasLivingRole("seer")&&!seer){setStatus("voteStatus","Tiên Tri còn sống: hãy chọn một người để soi.","error");return}
+ if(cupidActive&&game.nightCount===0&&(!loverA||!loverB||loverA===loverB)){setStatus("voteStatus","Thần Tình Yêu cần ghép hai người khác nhau trong đêm đầu.","error");return}
+ if(witch==="poison"&&!game.witchPoisonUsed&&!poison){setStatus("voteStatus","Chọn mục tiêu cho bình độc hoặc đổi hành động về Không dùng bình.","error");return}
+ if(cupidActive&&game.nightCount===0){game.lovers=[loverA,loverB];sayLog("Thần Tình Yêu đã ghép đôi hai người (thông tin riêng cho quản trò).")}
  if(seer){const target=getP(seer);sayLog("Kết quả Tiên Tri: "+target.name+" thuộc "+(target.role==="wolf"?"phe Sói":"phe không phải Sói")+". Quản trò chỉ nói riêng với Tiên Tri.")}
+ if(protect===game.lastProtected&&protect){setStatus("voteStatus","Theo luật mặc định, Bảo Vệ không thể bảo vệ cùng một người hai đêm liên tiếp.","error");return}
  if(protect)game.lastProtected=protect;
  const deaths=new Set();if(wolf!==protect)deaths.add(wolf);else sayLog("Đòn tấn công của Sói đã bị Bảo Vệ chặn.");
- if(witch==="save"&&!game.witchSaveUsed){deaths.delete(wolf);game.witchSaveUsed=true;sayLog("Phù Thủy đã dùng bình cứu.");}
- if(witch==="poison"&&!game.witchPoisonUsed){if(!poison){setStatus("voteStatus","Chọn mục tiêu cho bình độc hoặc đổi hành động về Không dùng bình.","error");return}deaths.add(poison);game.witchPoisonUsed=true;sayLog("Phù Thủy đã dùng bình độc.");}
+ if(witch==="save"&&!game.witchSaveUsed){deaths.delete(wolf);game.witchSaveUsed=true;sayLog("Phù Thủy đã dùng bình cứu.")}
+ if(witch==="poison"&&!game.witchPoisonUsed){deaths.add(poison);game.witchPoisonUsed=true;sayLog("Phù Thủy đã dùng bình độc.")}
  if(!deaths.size)sayLog("Không có ai bị loại trong đêm.");
  applyDeaths(deaths,"kết quả ban đêm");game.nightCount++;
  if(!winCheck()){game.phase="day";game.votes={};sayLog("Bình minh. Bắt đầu thảo luận và bỏ phiếu.")}renderGame();
