@@ -91,17 +91,19 @@ test("online flow keeps roles private and restores a player with a rotated singl
   }
 
   const moderatorRosterPromise = eventOnce(host, "game:moderator-roles");
+  const startedSnapshotPromise = eventOnce(host, "room:update");
   const rolePromises = [host, ...guests].map(client => eventOnce(client, "game:your-role"));
   let nonHostModeratorEvents = 0;
   guests.forEach(guest => guest.on("game:moderator-roles", () => { nonHostModeratorEvents++; }));
   host.emit("game:start", { roles: ["seer", "protector"] });
 
-  const [moderatorRoster, ...privateRoles] = await Promise.all([moderatorRosterPromise, ...rolePromises]);
+  const [moderatorRoster, startedSnapshot, ...privateRoles] = await Promise.all([moderatorRosterPromise, startedSnapshotPromise, ...rolePromises]);
   assert.equal(moderatorRoster.assignments.length, 5);
   assert.equal(new Set(moderatorRoster.assignments.map(item => item.playerId)).size, 5);
   assert.ok(privateRoles.every(role => role && role.role && role.roleName));
   assert.equal(nonHostModeratorEvents, 0);
   assert.equal(privateRoles.length, 5);
+  assert.equal(Object.hasOwn(startedSnapshot, "revealedRoles"), false, "public room must not expose role assignments during play");
 
   const reconnectingGuest = guests[0];
   const originalToken = guestData[0].reconnectToken;
@@ -127,5 +129,50 @@ test("online flow keeps roles private and restores a player with a rotated singl
   replay.emit("room:reconnect", { reconnectToken: originalToken });
   const replayError = await replayErrorPromise;
   assert.match(replayError.message, /khôi phục không hợp lệ|hết hạn/i);
+
+  // Self-play a complete five-player match through night actions, voting and victory.
+  const activeClients = [host, replacement, ...guests.slice(1)];
+  const playerIds = [created.playerId, guestData[0].playerId, ...guestData.slice(1).map(d => d.playerId)];
+  const clientByPlayer = new Map(playerIds.map((id, index) => [id, activeClients[index]]));
+  const wolf = moderatorRoster.assignments.find(item => item.role === "wolf");
+  const seer = moderatorRoster.assignments.find(item => item.role === "seer");
+  const protector = moderatorRoster.assignments.find(item => item.role === "protector");
+  assert.ok(wolf && seer && protector, "test deck must include wolf, seer and protector");
+  const wolfTarget = moderatorRoster.assignments.find(item => item.playerId !== wolf.playerId);
+  const actionPlan = [
+    { actor: wolf, target: wolfTarget.playerId },
+    { actor: seer, target: wolf.playerId },
+    { actor: protector, target: wolfTarget.playerId }
+  ];
+  const actionPromises = actionPlan.map(({ actor }) => eventOnce(clientByPlayer.get(actor.playerId), "game:action-accepted"));
+  for (const { actor, target } of actionPlan) clientByPlayer.get(actor.playerId).emit("game:night-action", { targetPlayerId: target });
+  await Promise.all(actionPromises);
+  const seerResultPromise = eventOnce(clientByPlayer.get(seer.playerId), "game:private-result");
+  const daySnapshotPromise = new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("Night did not resolve into day phase")), 5000);
+    const handler = snapshot => { if (snapshot.phase === "day") { clearTimeout(timer); host.off("room:update", handler); resolve(snapshot); } };
+    host.on("room:update", handler);
+  });
+  host.emit("game:resolve-night");
+  const [seerResult, daySnapshot] = await Promise.all([seerResultPromise, daySnapshotPromise]);
+  assert.equal(seerResult.isWolf, true);
+  assert.equal(daySnapshot.phase, "day");
+  assert.equal(Object.hasOwn(daySnapshot, "revealedRoles"), false);
+
+  const villageTarget = moderatorRoster.assignments.find(item => item.playerId !== wolf.playerId);
+  const votePromises = moderatorRoster.assignments.map(voter => eventOnce(clientByPlayer.get(voter.playerId), "game:action-accepted"));
+  for (const voter of moderatorRoster.assignments) {
+    clientByPlayer.get(voter.playerId).emit("game:vote", { targetPlayerId: voter.playerId === wolf.playerId ? villageTarget.playerId : wolf.playerId });
+  }
+  await Promise.all(votePromises);
+  const endedSnapshotPromise = new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("Vote did not resolve into a finished game")), 5000);
+    const handler = snapshot => { if (snapshot.status === "ended") { clearTimeout(timer); host.off("room:update", handler); resolve(snapshot); } };
+    host.on("room:update", handler);
+  });
+  host.emit("game:resolve-vote");
+  const endedSnapshot = await endedSnapshotPromise;
+  assert.equal(endedSnapshot.phase, "ended");
+  assert.equal(endedSnapshot.revealedRoles.length, 5, "roles become public only after the game ends");
   assert.equal(serverOutput.includes("Unhandled"), false);
 });
