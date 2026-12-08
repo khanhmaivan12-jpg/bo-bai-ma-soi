@@ -201,8 +201,11 @@ io.on("connection", socket => {
   });
 });
 setInterval(() => {
-  const cutoff = Date.now() - 6 * 60 * 60 * 1000;
-  for (const [code, room] of rooms) if (room.createdAt < cutoff) { rooms.delete(code); removeRoomTokens(code); }
+  const now = Date.now();
+  const roomCutoff = now - 6 * 60 * 60 * 1000;
+  for (const [code, room] of rooms) if (room.createdAt < roomCutoff) { rooms.delete(code); removeRoomTokens(code); }
+  for (const [token, session] of reconnectTokens) if (now - session.createdAt > 6 * 60 * 60 * 1000) reconnectTokens.delete(token);
+  for (const [ip, row] of joinAttempts) if (now - row.start > 2 * 60 * 1000) joinAttempts.delete(ip);
 }, 60_000).unref();
 
 httpServer.listen(PORT, "0.0.0.0", () => {
