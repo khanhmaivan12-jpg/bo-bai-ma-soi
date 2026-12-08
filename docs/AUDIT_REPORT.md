@@ -76,6 +76,14 @@ Reviewed the published page's rendered content, repository tree, `index.html`, `
 - Updated README and backend deployment notes to reflect these capabilities and their limitations.
 - GitHub source writes succeeded. Automated workflow status and live two-device play were not verified in this update, and backend hosting was not configured.
 
+## Implementation update — 2026-12-08 (integration hardening)
+
+- Added a Socket.IO integration test that boots a local backend process and connects five test clients.
+- The test checks private role delivery, host-only full-role roster delivery, reconnecting into the same player identity, private-role restoration, token rotation, and rejection of replayed tokens.
+- Added `socket.io-client` as a development dependency; the existing `npm test` script runs unit and integration tests.
+- Set the Render blueprint's CORS origin to the published GitHub Pages origin and aligned the backend health version with package version `0.2.0`.
+- The execution environment here could not reach GitHub over the network, so I could not run the test suite locally. GitHub Actions status and the live backend remain unverified.
+
 ## Audit limitation
 
 No external hosting account was available through this repository connection, so this audit did not create or configure a Render service. No claim is made that multiplayer deployment or two-device end-to-end play has been verified.
