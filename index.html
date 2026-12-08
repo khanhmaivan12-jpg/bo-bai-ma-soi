@@ -118,6 +118,25 @@ html{scroll-behavior:auto}body{overflow-x:hidden}.topbar{padding:14px clamp(16px
 .settings-grid .button{margin-top:17px}
 .footer{position:relative}
 @media(max-width:760px){.journey-section{padding-top:60px}.hub-actions{grid-template-columns:1fr}.hub-tile{min-height:175px;padding:21px}.hub-tile strong{font-size:27px}.explore-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.explore-card{min-height:145px;padding:14px}.explore-card strong{font-size:22px;margin-top:19px}.role-card{min-height:250px}.role-dossier{grid-template-columns:54px 1fr;gap:14px;padding:22px 8px}.dossier-index{font-size:28px}.how-grid,.settings-grid{grid-template-columns:1fr}.how-grid article{padding:21px}.inline-cta{align-items:flex-start;flex-direction:column;padding:22px}.settings-grid article{min-height:0}}
+
+/* 24-role character codex */
+.role-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.role-catalog-card{display:flex;flex-direction:column;text-align:left;padding:0;overflow:hidden;min-width:0;background:linear-gradient(160deg,#1b2027,#0b1016);border:1px solid #62513b;color:var(--text);border-radius:8px;transition:transform .22s,border-color .22s,box-shadow .22s}
+.role-catalog-card:hover{transform:translateY(-4px);border-color:var(--gold2);box-shadow:0 12px 32px #0006}
+.role-catalog-card.selected{border-color:var(--gold2);box-shadow:0 0 0 2px #d7b4774a}
+.role-catalog-card .role-art{width:100%;aspect-ratio:0.86;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#39414a,#121820 72%);overflow:hidden;margin:0;position:relative}
+.role-catalog-card .role-art img{display:block;width:100%;height:100%;object-fit:cover}
+.role-catalog-card .role-art-fallback{font-size:clamp(40px,6vw,78px);color:#d7b477;background:radial-gradient(ellipse at 50% 25%,#5c4b34,#151921 72%)}
+.role-card-foot{padding:12px 12px 14px;display:flex;flex-direction:column;gap:5px}
+.role-card-foot small{font-size:9px;letter-spacing:.15em;color:var(--gold)}
+.role-card-foot h3{font:400 clamp(16px,1.5vw,21px) Georgia,serif;margin:0;line-height:1.2}
+.role-implementation{font-size:8px;letter-spacing:.04em;line-height:1.45;margin-top:4px}
+.role-implementation.is-live{color:#a9d6ba}.role-implementation.is-catalog{color:#c2a36e}
+.role-dossiers .role-dossier{display:none}
+.role-dossiers.has-selection .role-dossier.selected{display:grid}
+.role-dossiers:not(.has-selection){display:none}
+@media(max-width:1100px){.role-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:650px){.role-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.role-card-foot{padding:10px}.role-card-foot h3{font-size:18px}.role-implementation{font-size:8px}}
 </style>
 </head>
 <body>
@@ -192,6 +211,33 @@ const roleDefs={
  villager:{name:"Dân Làng",faction:"PHE DÂN",symbol:"✦",color:"#b5c0cb",robe1:"#56616c",robe2:"#252d35",hood:"#303a43",desc:"Không có hành động ban đêm. Hãy dùng thông tin, quan sát và suy luận để tìm ra Ma Sói.",win:"Thắng khi toàn bộ Ma Sói bị loại."}
 };
 const roleIds=Object.keys(roleDefs);
+const roleCatalog=[
+{id:"villager",name:"Dân Làng",faction:"village",priority:null,image:"villager.svg",description:"Không có kỹ năng đặc biệt vào ban đêm. Thảo luận và bỏ phiếu tìm ra phe Ma Sói vào ban ngày.",implemented:true},
+{id:"seer",name:"Tiên Tri",faction:"village",priority:2,image:"seer.svg",description:"Mỗi đêm thức dậy chọn 1 người chơi để soi phe hoặc vai trò.",implemented:true},
+{id:"bodyguard",name:"Bảo Vệ",faction:"village",priority:1,image:"protector.svg",description:"Mỗi đêm chọn 1 người để bảo vệ khỏi đòn tấn công của Ma Sói; không bảo vệ trùng một người hai đêm liên tiếp.",implemented:true},
+{id:"witch",name:"Phù Thủy",faction:"village",priority:4,image:"witch.svg",description:"Sở hữu 1 bình cứu và 1 bình độc, mỗi loại dùng tối đa một lần trong suốt ván đấu.",implemented:true},
+{id:"hunter",name:"Thợ Săn",faction:"village",priority:null,image:"hunter.svg",description:"Khi bị loại, được quyền bắn kéo theo một người chơi khác.",implemented:true},
+{id:"cupid",name:"Cupid",faction:"village",priority:0,image:"cupid.svg",description:"Đêm đầu tiên chọn hai người trở thành cặp đôi; nếu một người chết thì người kia cũng chết theo.",implemented:true},
+{id:"elder",name:"Già Làng",faction:"village",priority:null,image:null,description:"Có thêm mạng bảo hộ khi bị Sói cắn lần đầu. Chi tiết phụ thuộc biến thể luật.",implemented:false},
+{id:"half_wolf",name:"Bán Sói",faction:"village",priority:null,image:null,description:"Mang dòng máu lai; kết quả soi hoặc cơ chế biến đổi phụ thuộc luật phòng.",implemented:false},
+{id:"mayor",name:"Chủ Làng",faction:"village",priority:null,image:null,description:"Có quyền biểu quyết đặc biệt hoặc phiếu bầu có trọng số cao hơn vào ban ngày.",implemented:false},
+{id:"little_girl",name:"Cô Bé",faction:"village",priority:3,image:null,description:"Có thể hé mắt quan sát vào ban đêm nhưng có nguy cơ bị Sói phát hiện.",implemented:false},
+{id:"knight",name:"Hiệp Sĩ",faction:"village",priority:null,image:null,description:"Chiến binh bảo vệ làng; khả năng phản kháng tùy biến thể luật.",implemented:false},
+{id:"spirit_medium",name:"Thầy Đồng",faction:"village",priority:5,image:null,description:"Kết nối tâm linh để nắm bắt thông tin liên quan đến người đã bị loại.",implemented:false},
+{id:"werewolf",name:"Ma Sói",faction:"werewolf",priority:3,image:"wolf.svg",description:"Thức dậy vào ban đêm cùng phe Sói để thống nhất chọn một mục tiêu tấn công.",implemented:true},
+{id:"alpha_wolf",name:"Sói Đầu Đàn",faction:"werewolf",priority:3,image:null,description:"Thủ lĩnh phe Sói, dẫn dắt việc chọn mục tiêu và có quyền năng đặc biệt theo luật phòng.",implemented:false},
+{id:"wolf_seer",name:"Sói Tiên Tri",faction:"werewolf",priority:2,image:null,description:"Thành viên phe Sói có khả năng soi vai trò của người chơi khác vào ban đêm.",implemented:false},
+{id:"cursed_wolf",name:"Sói Nguyền",faction:"werewolf",priority:3,image:null,description:"Có khả năng nguyền hoặc biến đổi mục tiêu thay vì chỉ tấn công thông thường.",implemented:false},
+{id:"wolf_cub",name:"Sói Con",faction:"werewolf",priority:3,image:null,description:"Nếu Sói Con bị loại, đêm tiếp theo phe Sói được quyền tấn công thêm mục tiêu.",implemented:false},
+{id:"shadow_wolf",name:"Sói Bóng Đêm",faction:"werewolf",priority:3,image:null,description:"Hoạt động bí ẩn trong bóng tối, gây khó khăn cho việc điều tra hoặc nhận diện.",implemented:false},
+{id:"tanner",name:"Kẻ Chán Đời",faction:"neutral",priority:null,image:"idiot.svg",description:"Giành chiến thắng riêng nếu thuyết phục được dân làng bỏ phiếu loại mình.",implemented:false},
+{id:"wild_child",name:"Kẻ Hoang Dã",faction:"neutral_dynamic",priority:0,image:null,description:"Đêm đầu chọn một thần tượng; nếu thần tượng bị loại, chuyển sang phe Ma Sói.",implemented:false},
+{id:"angel",name:"Thiên Thần",faction:"neutral_or_village",priority:null,image:null,description:"Nhân vật có điều kiện thắng và cơ chế riêng theo cấu hình ván.",implemented:false},
+{id:"detective",name:"Thám Tử",faction:"village",priority:2,image:null,description:"Điều tra manh mối hoặc so sánh mối liên hệ giữa hai người chơi theo luật của phòng.",implemented:false},
+{id:"troublemaker",name:"Kẻ Gây Rối",faction:"neutral_or_village",priority:null,image:null,description:"Tạo biến số hoặc xáo trộn nhịp thảo luận và bỏ phiếu trong ván.",implemented:false},
+{id:"reviver",name:"Người Hồi Sinh",faction:"village",priority:5,image:null,description:"Có khả năng đưa người chơi đã bị loại quay trở lại ván theo điều kiện riêng.",implemented:false}
+];
+
 function openModal(id){$(id).classList.remove("hidden");document.body.style.overflow="hidden"}
 function closeModal(id){$(id).classList.add("hidden");if(!document.querySelector(".modal-backdrop:not(.hidden)"))document.body.style.overflow=""}
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeModal(b.dataset.close)));
@@ -199,29 +245,44 @@ $("startLocal").onclick=$("localMode").onclick=()=>{openModal("setupModal");$("p
 $("onlineTop").onclick=$("onlineMode").onclick=$("onlineFromSettings").onclick=()=>{location.href="online.html"};
 $("showRoles").onclick=()=>document.getElementById("characters").scrollIntoView({behavior:"smooth"});
 $("startLocalFromSection").onclick=()=>{openModal("setupModal");$("playerNames").focus()};
-function renderRoles(){const grid=$("roleGrid");grid.replaceChildren();roleIds.forEach((id,i)=>{const r=roleDefs[id],card=document.createElement("article");card.className="role-card";card.style.setProperty("--robe1",r.robe1);card.style.setProperty("--robe2",r.robe2);card.style.setProperty("--hood",r.hood);card.innerHTML='<div class="role-art"><div class="figure"><div class="hood"></div><div class="head"></div><div class="face"></div><div class="cloak"></div><div class="arm left"></div><div class="arm right"></div><div class="legs"></div></div></div><div class="role-glow"></div><div class="role-index">ROLE 0'+(i+1)+' · '+r.faction+'</div><h3></h3><p></p>';card.querySelector("h3").textContent=r.name;card.querySelector("p").textContent=r.desc;grid.append(card)})}
+function renderRoles(){
+ const grid=$("roleGrid");grid.replaceChildren();
+ roleCatalog.forEach((r,i)=>{
+  const card=document.createElement("button");card.type="button";card.className="role-card role-catalog-card";card.dataset.roleId=r.id;card.setAttribute("aria-label","Xem hồ sơ "+r.name);
+  const art=document.createElement("div");art.className="role-art";
+  if(r.image){const img=document.createElement("img");img.src="./assets/roles/"+r.image;img.alt=r.name;img.loading="lazy";img.onerror=()=>{img.remove();art.classList.add("role-art-fallback");art.textContent=r.faction==="werewolf"?"☾":r.faction.startsWith("neutral")?"✧":"✦"};art.append(img)}
+  else {art.classList.add("role-art-fallback");art.textContent=r.faction==="werewolf"?"☾":r.faction.startsWith("neutral")?"✧":"✦"}
+  const foot=document.createElement("div");foot.className="role-card-foot";
+  const faction=document.createElement("small");faction.textContent=r.faction==="werewolf"?"PHE SÓI":r.faction.startsWith("neutral")?"TRUNG LẬP":"PHE DÂN";
+  const title=document.createElement("h3");title.textContent=r.name;
+  const status=document.createElement("span");status.className="role-implementation "+(r.implemented?"is-live":"is-catalog");status.textContent=r.implemented?"ĐÃ CÓ CƠ CHẾ":"HỒ SƠ / CHƯA KÍCH HOẠT";
+  foot.append(faction,title,status);card.append(art,foot);grid.append(card);
+ });
+}
 renderRoles();
 function renderRoleDossiers(){
- const host=$("roleDossiers");
- roleIds.forEach((id,i)=>{
-  const r=roleDefs[id],row=document.createElement("article");row.className="role-dossier";
+ const host=$("roleDossiers");host.replaceChildren();
+ roleCatalog.forEach((r,i)=>{
+  const row=document.createElement("article");row.className="role-dossier";row.dataset.roleId=r.id;
   const index=document.createElement("div");index.className="dossier-index";index.textContent=String(i+1).padStart(2,"0");
-  const small=document.createElement("small");small.textContent=r.faction;index.append(small);
+  const small=document.createElement("small");small.textContent=r.faction==="werewolf"?"PHE SÓI":r.faction.startsWith("neutral")?"TRUNG LẬP":"PHE DÂN";index.append(small);
   const body=document.createElement("div");body.className="dossier-body";
   const title=document.createElement("h3");title.textContent=r.name;
-  const desc=document.createElement("p");desc.textContent=r.desc;
+  const desc=document.createElement("p");desc.textContent=r.description;
   const meta=document.createElement("div");meta.className="dossier-meta";
-  [r.faction,"Điều kiện thắng",r.win].forEach((s,j)=>{const chip=document.createElement("span");chip.textContent=j===2?r.win:s;meta.append(chip)});
-  body.append(title,desc,meta);row.append(index,body);host.append(row);
+  const priority=document.createElement("span");priority.textContent=r.priority===null?"Thứ tự đêm: không có":("Ưu tiên ban đêm: "+r.priority);
+  const status=document.createElement("span");status.textContent=r.implemented?"Cơ chế hiện có trong bản chơi tại chỗ":"Hồ sơ tham khảo — cơ chế chưa được tích hợp";
+  meta.append(priority,status);body.append(title,desc,meta);row.append(index,body);host.append(row);
  });
 }
 renderRoleDossiers();
-[...$("roleGrid").children].forEach((card,i)=>card.addEventListener("click",()=>{
- const dossier=$("roleDossiers").children[i];
- const wasSelected=dossier.classList.contains("selected");
- [...$("roleGrid").children].forEach(x=>x.classList.remove("selected"));
+[...$("roleGrid").children].forEach(card=>card.addEventListener("click",()=>{
+ const id=card.dataset.roleId,dossier=[...$("roleDossiers").children].find(x=>x.dataset.roleId===id);
+ const wasSelected=card.classList.contains("selected");
+ [...$("roleGrid").children].forEach(x=>{x.classList.remove("selected");x.setAttribute("aria-pressed","false")});
  [...$("roleDossiers").children].forEach(x=>x.classList.remove("selected"));
- if(!wasSelected){card.classList.add("selected");dossier.classList.add("selected");dossier.scrollIntoView({block:"nearest",behavior:"smooth"});}
+ if(wasSelected){$("roleDossiers").classList.remove("has-selection");return}
+ card.classList.add("selected");card.setAttribute("aria-pressed","true");dossier.classList.add("selected");$("roleDossiers").classList.add("has-selection");dossier.scrollIntoView({block:"nearest",behavior:"smooth"});
 }));
 const progress=$("scrollProgress");
 window.addEventListener("scroll",()=>{const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?window.scrollY/max*100:0)+"%"},{passive:true});
