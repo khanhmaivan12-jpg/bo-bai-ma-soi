@@ -30,7 +30,7 @@ function removeRoomTokens(code) {
 
 app.disable("x-powered-by");
 app.use(express.json({ limit: "20kb" }));
-app.get("/health", (_req, res) => res.json({ ok: true, service: "ma-soi-realtime", version: "0.1.0" }));
+app.get("/health", (_req, res) => res.json({ ok: true, service: "ma-soi-realtime", version: "0.2.0" }));
 app.get("/", (_req, res) => res.json({ service: "Ma Soi Realtime API", health: "/health", socket: "Socket.IO" }));
 
 function roomOf(socket) {
