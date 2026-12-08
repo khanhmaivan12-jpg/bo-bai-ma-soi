@@ -16,7 +16,6 @@ Client → server:
 - `room:create` { name, title }
 - `room:join` { code, name }
 - `room:reconnect` { reconnectToken } — restores the same player in the same live room; token rotates on successful use
-- `game:start` sends `game:moderator-roles` only to the host socket; this payload contains all player-role assignments and must never be broadcast to the room
 - `game:start` { roles: ["seer", "protector"] } — host only
 - `game:night-action` { targetPlayerId, secondTargetPlayerId?, kind? }
 - `game:resolve-night` — host only
@@ -27,7 +26,7 @@ Server → client:
 - `room:created`, `room:joined` — includes a reconnect token for the receiving player
 - `room:update` — public roster/state only; no hidden roles
 - `game:your-role` — private role for the receiving socket
-- `game:moderator-roles` — complete role roster sent only to the moderator/host socket
+- `game:moderator-roles` — complete role roster sent only to the moderator/host socket; never broadcast it to the room
 - `game:action-accepted`, `game:event`, `app:error`
 
 ## Current limitations
