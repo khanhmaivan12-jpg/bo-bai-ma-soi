@@ -244,7 +244,7 @@ function renderRoleDossiers(){
   const title=document.createElement("h3");title.textContent=r.name;
   const desc=document.createElement("p");desc.textContent=r.description;
   const meta=document.createElement("div");meta.className="dossier-meta";
-  const priority=document.createElement("span");priority.textContent=r.priority===null?"Thứ tự đêm: không có":("Ưu tiên ban đêm: "+r.priority);
+  const priority=document.createElement("span");priority.textContent=r.nightPriority===null?"Thứ tự đêm: không có":("Ưu tiên ban đêm: "+r.nightPriority);
   const status=document.createElement("span");status.textContent=r.implemented?"Cơ chế hiện có trong bản chơi tại chỗ":"Hồ sơ tham khảo — cơ chế chưa được tích hợp";
   meta.append(priority,status);body.append(title,desc,meta);row.append(index,body);host.append(row);
  });
