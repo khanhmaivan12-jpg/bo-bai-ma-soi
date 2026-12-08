@@ -103,6 +103,9 @@ io.on("connection", socket => {
   });
   socket.on("room:reconnect", (payload = {}) => {
     try {
+      limitJoin(socket.handshake.address || "unknown");
+      const existingSession = socketSessions.get(socket.id);
+      if (existingSession) { socket.leave(existingSession.code); socketSessions.delete(socket.id); }
       const token = String(payload.reconnectToken || "");
       const saved = reconnectTokens.get(token);
       if (!saved) throw new Error("Phiên khôi phục không hợp lệ hoặc đã hết hạn. Hãy tham gia lại bằng mã phòng.");
