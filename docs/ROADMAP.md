@@ -1,79 +1,50 @@
-# Product roadmap — MA SÓI Experience Hub
+# SHADOW VILLAGE — Product roadmap
 
-## Release goal
-Build a polished Vietnamese Werewolf experience with independent full-body character art, cinematic audio, a reliable one-device mode and secure realtime multiplayer. The game director supports the table; the server-authoritative rules engine controls legal state changes.
+## Current redesign: Realistic Fantasy / 3D
 
-## Milestone 1 — Client experience
-- [x] Animated opening with 10-second duration and skip control.
-- [x] Existing role gallery and local setup retained.
-- [x] Voice-led prompts for night/day using browser speech synthesis.
-- [x] Repeat, next, stop and mute controls.
-- [ ] Add/verify cinematic intro sound timeline and explicit first-touch audio enable.
-- [ ] Test intro on Android Chrome, iOS Safari and desktop browsers.
-- [ ] Verify Vietnamese voice availability; visual prompts must remain usable when speech is unavailable.
-- [ ] Keep audio from replaying on route changes, reconnect or game phase updates.
-- [ ] Verify reduced-motion and audio controls.
+The main page has been replaced with a new responsive experience. The 3D scene is generated from Three.js primitives and includes a moonlit village, trees, cabins, fire pit, lanterns, fog, stars, modeled villagers and a slow camera orbit.
 
-## Milestone 2 — Character art system (required; no card-frame artwork)
-- [ ] Produce every role as an independent full-body transparent character asset, not a card and not only a collage.
-- [ ] Standardize camera angle, scale, lighting, silhouette and fantasy-chibi art direction.
-- [ ] Add asset manifest with role ID, source/master path, optimized path, dimensions, license and status.
-- [ ] Separate art from role labels, faction indicators, alive/dead state, connection state and selection effects.
-- [ ] Add role reveal, lobby avatar, night action and end-game reveal presentations.
-- [ ] Generate optimized mobile derivatives and verify loading/performance.
+### Completed in code
+- [x] Replaced the previous main layout with the SHADOW VILLAGE / THE CURSED MOON experience.
+- [x] Added a procedural 3D world and animated camera, lantern light flicker, fog motion and character idle motion.
+- [x] Added a responsive landing page, game modes and role codex.
+- [x] Added a local pass-and-play setup with randomized role assignment and private sequential reveal.
+- [x] Added moderator-assisted night resolution, seer result, protection, witch save/poison, Cupid pair, linked lovers, voting, Thằng Ngố voting variant and win checks.
+- [x] Restyled the online lobby to match the new art direction.
+- [x] Kept the existing Node.js / Socket.IO server and rules engine instead of duplicating them.
+- [x] Updated CI component checks to validate the new client.
 
-## Milestone 3 — Rules engine
-Build a standalone, testable game core with:
-- Explicit phases: lobby -> role assignment -> ordered night actions -> action resolution -> dawn -> discussion -> voting -> vote resolution -> win check -> next round/game over.
-- Canonical role registry: faction, setup limits, night order, action schema, targets, restrictions, death triggers and win condition.
-- Validated action queue; no phase advances until required actions are completed or explicitly skipped under the selected ruleset.
-- Tie-vote rules, abstentions, protected targets, potion timing, linked lovers, hunter triggers, immunity and simultaneous deaths.
-- Separate moderator-only audit log and filtered public event feed.
-- Automated tests for every role, win condition and interacting ability.
+## Remaining before release
 
-## Milestone 4 — Local reliability
-- Persist versioned game state in local storage.
-- Recover from refresh, accidental tab close and device sleep.
-- Add explicit resume and end-game confirmation.
-- Hide role by default; reveal only on deliberate tap, then cover before passing the phone.
-- Add accessible focus states, keyboard support, reduced-motion support and readable contrast.
+### Visual quality
+- [ ] Replace procedural placeholder villagers with individually authored high-quality realistic 3D character models.
+- [ ] Add real skeletal animation, facial expressions, and role-specific reveal animations.
+- [ ] Add original licensed music and sound design with mute/volume controls.
+- [ ] Test WebGL scene loading and frame rate on lower-end Android devices.
+- [ ] Add reduced-motion fallback and a clear error message if WebGL/Three.js is unavailable.
 
-## Milestone 5 — Online multiplayer
-- [x] Added a separate mobile client at `online.html`.
-- [x] Added a Socket.IO server MVP under `server/` with room creation/join, private role delivery, basic night actions and voting.
-- [x] Added a Render blueprint and a basic automated game-engine test suite.
-- [ ] Deploy the backend and set `CLIENT_ORIGIN` to the published frontend origin.
-- [ ] Add durable database persistence, signed reconnect tokens, reconnect flow and host recovery.
-- [ ] Add moderator dashboard with per-phase status, action completion, alive/dead status and moderator-only event ledger.
-- [ ] Add end-game report and participant-only sharing.
-- [ ] Complete security and end-to-end match tests.
+### Rules and local gameplay
+- [ ] Replace moderator Hunter prompt with a guided UI flow.
+- [ ] Add an end-game scoreboard with every role revealed after the game ends.
+- [ ] Add rule configuration for role variants, ties, protection restrictions, potion timing, and lover victory variants.
+- [ ] Add state save/restore and recovery after accidental refresh.
+- [ ] Add automated tests for the client-side local rules, not only the server engine.
 
-Static GitHub Pages cannot be the authoritative multiplayer server. The backend must be deployed separately and hardened with:
-- Room codes and QR join links.
-- Host/moderator and individual player sessions.
-- Server-authoritative phase transitions and role assignment.
-- Private role delivery; never send the complete role deck in public client state.
-- Reconnect tokens, heartbeats, idempotent actions, rate limits and host recovery.
-- Server-side validation of every action and win check.
-- HTTPS/WSS, secrets outside the client, privacy policy and data retention controls.
+### Online multiplayer
+- [x] Existing Socket.IO room client and backend MVP retained.
+- [ ] Deploy backend and verify /health.
+- [ ] Complete a full match on at least two real phones.
+- [ ] Add durable database storage, signed reconnect tokens, reconnect recovery and host handoff.
+- [ ] Add idempotency and stronger authorization/rate-limit tests.
+- [ ] Review all role-private payloads and public snapshots for information leaks.
+- [ ] Test simultaneous actions, disconnected players, late joins and server restarts.
 
-## Milestone 6 — Audio, art and content
-- Produce each role illustration as an individual file; never use a card frame or an inseparable collage as the production asset.
-- Maintain fantasy-chibi art direction: moonlit navy, silver-blue rim light, selective gold accents, distinct faction palettes and legible silhouettes.
-- Keep a high-resolution master per role and export optimized WebP/AVIF derivatives for mobile.
-- Use stable filenames and an asset manifest with role ID, path, dimensions, source, license and optimization status.
-- Use licensed or original music/SFX and Vietnamese voice lines; browser TTS is a fallback, not a guaranteed consistent voice.
+## Release gate
 
-## Milestone 7 — Release gate
-Do not call the game production-ready until:
-- [ ] Complete match from creation through win and report on the deployed online service.
-- [ ] Every role ability tested in isolation and in interacting combinations.
-- [ ] No duplicate or out-of-phase actions.
-- [ ] Tie votes and all configured win conditions behave correctly.
-- [ ] Secret information is not exposed through public UI, logs, API responses or reconnect.
-- [ ] Refresh/reconnect and host loss are tested.
-- [ ] Android low-end performance and portrait layout verified.
-- [ ] Audio can be muted, repeated and used without blocking the game.
-- [ ] End-game report is visible to all participants after the win is confirmed.
-- [ ] Automated tests and manual playtests documented.
-- [ ] Asset, audio, privacy and accessibility reviews complete.
+Do not call this production-ready until:
+1. CI passes for the new client and backend.
+2. The 3D scene has been tested on desktop and Android browsers.
+3. Every enabled role's rules have isolated and interaction tests.
+4. Online service is deployed and a complete game works across multiple devices.
+5. Private roles remain private through all events and reconnect paths.
+6. Art, audio, accessibility, performance and usage rights have been reviewed.
