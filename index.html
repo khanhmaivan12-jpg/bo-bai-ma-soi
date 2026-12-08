@@ -76,6 +76,48 @@ h1 span{font-size:.76em;letter-spacing:.04em;-webkit-text-stroke:1px #f2ddb0;col
 html{scroll-behavior:auto}body{overflow-x:hidden}.topbar{padding:14px clamp(16px,4vw,54px);background:linear-gradient(180deg,#070a10ed,transparent);backdrop-filter:blur(8px)}.status-chip{font-size:9px}.hero{min-height:min(76svh,780px);height:76svh;max-height:850px}.hero-content{max-width:780px;padding-top:76px}.hero h1{font-size:clamp(46px,9vw,112px);line-height:.88}.hero-copy{max-width:530px}.scene-label{bottom:22px}.scroll-mark{display:none}.compact-hub{position:relative;z-index:2;width:min(980px,calc(100% - 28px));margin:-32px auto 0;padding:0 0 18px}.hub-heading{text-align:center;margin:0 auto 14px}.hub-heading p{margin:5px 0;color:var(--muted);font-size:12px}.hub-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hub-tile{position:relative;min-height:142px;text-align:left;display:grid;align-content:start;gap:5px;padding:18px;border:1px solid #d7b47742;border-radius:12px;color:var(--text);background:linear-gradient(125deg,#171f2bfa,#0c1119f5);overflow:hidden;transition:transform .2s,border-color .2s}.hub-tile:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 95% 0,#d7b47718,transparent 58%);pointer-events:none}.hub-tile:hover{transform:translateY(-2px);border-color:var(--gold)}.tile-index{position:absolute;right:15px;top:12px;font:italic 22px Georgia,serif;color:#d7b4778a}.tile-icon{font-size:22px;color:var(--gold)}.hub-tile strong{font:23px Georgia,serif}.hub-tile small{color:var(--muted);font-size:11px}.tile-cta{margin-top:7px;color:var(--gold2);font-size:10px;letter-spacing:.13em;font-weight:800}.quick-dock{position:sticky;bottom:10px;z-index:9;display:flex;justify-content:center;gap:8px;width:max-content;max-width:100%;margin:12px auto 0;padding:7px;border:1px solid #ffffff20;border-radius:14px;background:#080b12eF;backdrop-filter:blur(18px);box-shadow:0 10px 38px #0008}.quick-dock button{border:0;border-radius:9px;padding:10px 14px;background:transparent;color:var(--text);font-size:12px;white-space:nowrap}.quick-dock button:hover{background:#d7b47718;color:var(--gold2)}.quick-dock button span{color:var(--gold);margin-right:5px}.compact-footer{padding:18px 12px 30px;text-align:center;font-size:10px;gap:5px;display:flex;flex-direction:column}.compact-panel{max-height:min(84svh,820px);overflow:auto;overscroll-behavior:contain}.panel-intro{font-size:12px;margin:6px 0 0}.compact-role-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.compact-role-grid .role-card{min-width:0;cursor:pointer}.compact-role-grid .role-art{height:105px}.compact-role-grid .role-card p{font-size:11px;line-height:1.4}.compact-dossiers{margin-top:16px}.compact-dossiers .role-dossier{display:none;padding:12px 0}.compact-dossiers .role-dossier.selected{display:grid}.compact-role-grid .role-card.selected{outline:1px solid var(--gold);outline-offset:2px}.compact-dossiers .dossier-meta{font-size:10px}.info-list{display:grid;gap:10px}.info-list article{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:linear-gradient(120deg,#151d27,#0d121a)}.info-list article>b{font:20px Georgia,serif;color:var(--gold2)}.info-list article p{margin:7px 0 0;color:#c4cbd2;font-size:13px}.info-list .button{margin-top:12px}.modal-backdrop{padding:12px}.modal{width:min(100%,680px)}.modal.wide{width:min(100%,1080px)}.footer:not(.compact-footer){display:none}
 @media(max-width:640px){.topbar{padding:10px 12px}.brand-name{font-size:12px}.brand-sub{font-size:8px}.top-actions .status-chip{display:none}.top-actions .button{font-size:9px;padding:9px}.hero{height:72svh;min-height:530px;max-height:720px}.hero-content{padding:70px 18px 60px}.hero h1{font-size:clamp(43px,13vw,76px)}.hero-copy{font-size:13px;line-height:1.55}.hero-meta{gap:8px;flex-wrap:wrap}.hero-meta span{font-size:9px}.compact-hub{margin-top:-20px;width:calc(100% - 20px)}.hub-actions{gap:8px}.hub-tile{min-height:130px;padding:13px}.hub-tile strong{font-size:19px}.hub-tile small{font-size:10px}.tile-index{font-size:18px;right:10px;top:8px}.quick-dock{position:fixed;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));width:auto;gap:2px;padding:5px;justify-content:space-around}.quick-dock button{flex:1;padding:10px 4px;font-size:10px}.quick-dock button span{display:block;margin:0 0 2px;font-size:15px}.compact-panel{max-height:calc(100svh - 24px)}.compact-role-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.compact-role-grid .role-art{height:92px}.compact-dossiers .dossier-meta{display:none}.modal-head h2{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* SHADOW VILLAGE — continuous cinematic journey */
+.compact-hub{display:none!important}
+.journey-section{padding-top:88px}
+.hub-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:30px 0 24px}
+.hub-tile{position:relative;text-align:left;min-height:200px;padding:25px 28px;background:linear-gradient(125deg,#1c252d,#0b1016);border:1px solid #544a38;color:var(--text);display:flex;flex-direction:column;align-items:flex-start;gap:7px;overflow:hidden;transition:transform .25s,border-color .25s}
+.hub-tile:hover{transform:translateY(-4px);border-color:var(--gold)}
+.hub-tile:after{content:"";position:absolute;right:-35px;bottom:-90px;width:230px;height:230px;border:1px solid #d7b47725;border-radius:50%;box-shadow:0 0 0 22px #d7b47708,0 0 0 48px #d7b47705}
+.tile-index{font-size:10px;letter-spacing:.2em;color:var(--gold)}
+.tile-icon{font-size:28px;color:var(--gold2)}
+.hub-tile strong{font:400 30px Georgia,serif}
+.hub-tile small{font-size:12px;color:#aeb7bf}
+.tile-cta{margin-top:12px;font-size:10px;letter-spacing:.18em;color:var(--gold2)}
+.explore-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#464137;border:1px solid #464137}
+.explore-card{position:relative;min-height:160px;padding:19px;background:linear-gradient(145deg,#171e24,#0b0f14);text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;transition:background .2s}
+.explore-card:hover{background:linear-gradient(145deg,#252a2c,#10151b)}
+.explore-card span{font-size:9px;letter-spacing:.18em;color:var(--gold)}
+.explore-card strong{font:400 24px Georgia,serif;margin-top:23px}
+.explore-card small{color:#aab2ba;font-size:11px;margin-top:5px}
+.explore-card b{position:absolute;right:18px;top:17px;color:#c8b17e;font-weight:400}
+.characters-section{padding-top:110px;padding-bottom:110px}
+.role-grid{cursor:pointer}
+.role-card{cursor:pointer}
+.role-card.selected{outline:1px solid var(--gold2);outline-offset:-4px}
+.role-dossier{scroll-margin-top:28px;transition:background .2s;padding-left:14px;padding-right:14px}
+.role-dossier.selected{background:linear-gradient(90deg,#d7b47712,transparent)}
+.dossier-meta span{max-width:100%;line-height:1.5}
+.how-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#484236;border:1px solid #484236}
+.how-grid article{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:26px;background:#10161c}
+.how-grid article>span{font:italic 28px Georgia,serif;color:var(--gold)}
+.how-grid h3,.settings-grid h3{font:400 25px Georgia,serif;margin:0 0 8px}
+.how-grid p,.settings-grid p{color:#b5bcc1;font-size:13px;line-height:1.85;margin:0}
+.inline-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px;margin-top:18px;border:1px solid #6c5b3e;background:linear-gradient(110deg,#29251d,#11161b)}
+.inline-cta h3{font:400 28px Georgia,serif;margin:8px 0}
+.inline-cta p{font-size:12px;color:#b5bcc1;margin:0}
+.settings-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;border:1px solid #454039;background:#454039}
+.settings-grid article{background:linear-gradient(150deg,#171d22,#0b0f14);padding:27px;min-height:255px}
+.settings-symbol{font-size:25px;color:var(--gold);display:block;margin-bottom:22px}
+.settings-grid small{display:inline-block;margin-top:20px;color:var(--gold);font-size:9px;letter-spacing:.16em;border-bottom:1px solid #766548;padding-bottom:5px}
+.settings-grid .button{margin-top:17px}
+.footer{position:relative}
+@media(max-width:760px){.journey-section{padding-top:60px}.hub-actions{grid-template-columns:1fr}.hub-tile{min-height:175px;padding:21px}.hub-tile strong{font-size:27px}.explore-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.explore-card{min-height:145px;padding:14px}.explore-card strong{font-size:22px;margin-top:19px}.role-card{min-height:250px}.role-dossier{grid-template-columns:54px 1fr;gap:14px;padding:22px 8px}.dossier-index{font-size:28px}.how-grid,.settings-grid{grid-template-columns:1fr}.how-grid article{padding:21px}.inline-cta{align-items:flex-start;flex-direction:column;padding:22px}.settings-grid article{min-height:0}}
 </style>
 </head>
 <body>
@@ -83,21 +125,53 @@ html{scroll-behavior:auto}body{overflow-x:hidden}.topbar{padding:14px clamp(16px
 <div class="scroll-progress" id="scrollProgress"></div>
 <main>
 <section class="hero" id="home"><canvas id="world3d" aria-label="Thế giới 3D ngôi làng dưới trăng"></canvas><div class="hero-content"><div class="edition">Một thế giới · Vô số bí mật</div><h1>SHADOW<span>VILLAGE</span></h1><p class="hero-copy">Khi hồi chuông cuối cùng vang lên, chẳng ai còn vô tội. Bước vào ngôi làng bị nguyền rủa, đọc vị những kẻ đang ẩn mình và sống sót qua đêm trăng đỏ.</p><div class="hero-actions"><button class="button primary" id="startLocal">BƯỚC VÀO NGÔI LÀNG &nbsp;→</button><button class="button ghost" id="showRoles">KHÁM PHÁ NHÂN VẬT</button></div><div class="hero-meta"><span><b>✦</b> 5–20 người chơi</span><span><b>◷</b> 15–45 phút</span><span><b>⌘</b> Mobile & Desktop</span></div></div><div class="scene-label"><strong>Thung lũng Vọng Nguyệt</strong>Đêm thứ 13 · Sương đang dâng</div></section>
-<section class="compact-hub" id="modes" aria-label="Menu chính">
-  <div class="hub-heading"><span class="eyebrow">THE CURSED MOON · GAME HUB</span><p>Chọn một hành trình. Mọi thông tin nằm gọn trong từng mục.</p></div>
+<section class="section journey-section" id="modes" aria-label="Khám phá thế giới">
+  <div class="section-heading"><div><div class="eyebrow">CHỌN HÀNH TRÌNH</div><h2>Một ngôi làng.<br>Những bí mật không đáy.</h2></div><p>Khám phá từng lớp câu chuyện theo dòng trải nghiệm liên tục. Chọn một mục để đi thẳng đến nội dung, hoặc cuộn xuống để khám phá toàn bộ thế giới.</p></div>
   <div class="hub-actions">
-    <button class="hub-tile tile-play" id="localMode"><span class="tile-index">01</span><span class="tile-icon">☾</span><strong>Chơi tại chỗ</strong><small>Một thiết bị · 5–20 người</small><span class="tile-cta">BẮT ĐẦU ↗</span></button>
+    <button class="hub-tile tile-play" id="localMode"><span class="tile-index">01</span><span class="tile-icon">☾</span><strong>Chơi tại chỗ</strong><small>Một thiết bị · 5–20 người</small><span class="tile-cta">TẠO VÁN MỚI ↗</span></button>
     <button class="hub-tile tile-online" id="onlineMode"><span class="tile-index">02</span><span class="tile-icon">⌘</span><strong>Phòng trực tuyến</strong><small>Mỗi người dùng một điện thoại</small><span class="tile-cta">VÀO PHÒNG ↗</span></button>
   </div>
-  <nav class="quick-dock" aria-label="Tìm hiểu nhanh">
-    <button id="rolesOpen"><span>✧</span> Nhân vật</button>
-    <button id="guideOpen"><span>☷</span> Luật chơi</button>
-    <button id="modesOpen"><span>♧</span> Cách chơi</button>
-    <button id="settingsOpen"><span>⚙</span> Cài đặt</button>
-  </nav>
+  <div class="explore-grid" aria-label="Các mục khám phá">
+    <a class="explore-card" href="#characters"><span>01 / CODEX</span><strong>Nhân vật</strong><small>Khám phá thân phận và năng lực</small><b>↓</b></a>
+    <a class="explore-card" href="#rules"><span>02 / CHRONICLE</span><strong>Luật chơi</strong><small>Đêm, bình minh và cuộc bỏ phiếu</small><b>↓</b></a>
+    <a class="explore-card" href="#how-to-play"><span>03 / FIELD GUIDE</span><strong>Cách chơi</strong><small>Bắt đầu ván đầu tiên của bạn</small><b>↓</b></a>
+    <a class="explore-card" href="#settings"><span>04 / OPTIONS</span><strong>Cài đặt</strong><small>Thiết bị, trải nghiệm và trạng thái</small><b>↓</b></a>
+  </div>
+</section>
+<section class="section characters-section" id="characters">
+  <div class="section-heading"><div><div class="eyebrow">THE ROLE CODEX</div><h2>Ai đang đứng<br>trong bóng tối?</h2></div><p>Mỗi nhân vật là một mảnh thông tin. Chọn một hồ sơ để đánh dấu và đọc phần mô tả chi tiết ngay bên dưới.</p></div>
+  <div class="role-grid compact-role-grid" id="roleGrid"></div>
+  <div class="role-dossiers compact-dossiers" id="roleDossiers" aria-label="Hồ sơ chi tiết các vai trò"></div>
+</section>
+<section class="rules section" id="rules">
+  <div class="section-heading"><div><div class="eyebrow">THE VILLAGE CHRONICLE</div><h2>Đêm có luật của đêm.<br>Ngày có luật của ngày.</h2></div><p>Những quy tắc nền tảng của chế độ cổ điển. Quản trò cần thống nhất biến thể trước khi chia vai.</p></div>
+  <div class="rule-grid">
+    <article class="rule-step"><b>01 / NIGHTFALL</b><h3>Ban đêm</h3><p>Ma Sói chọn mục tiêu; Tiên Tri kiểm tra một người; Bảo Vệ che chở; Phù Thủy có thể cứu hoặc dùng độc. Thần Tình Yêu ghép đôi trong đêm đầu nếu có vai này.</p></article>
+    <article class="rule-step"><b>02 / FIRST LIGHT</b><h3>Bình minh</h3><p>Quản trò áp dụng kết quả, cập nhật người còn sống và xử lý năng lực Thợ Săn khi cần. Không công khai thông tin bí mật chưa được phép tiết lộ.</p></article>
+    <article class="rule-step"><b>03 / THE VERDICT</b><h3>Thảo luận & bỏ phiếu</h3><p>Người chơi lập luận, tìm mâu thuẫn và bỏ phiếu loại nghi phạm. Nếu hòa phiếu, luật mặc định không loại ai.</p></article>
+    <article class="rule-step"><b>04 / VICTORY</b><h3>Điều kiện thắng</h3><p>Phe Dân thắng khi loại hết Ma Sói. Phe Sói thắng khi số Sói còn sống bằng hoặc vượt số người còn lại thuộc phe khác. Vai đặc biệt có quy tắc riêng.</p></article>
+  </div>
+</section>
+<section class="section how-section" id="how-to-play">
+  <div class="section-heading"><div><div class="eyebrow">FIELD GUIDE · FIRST NIGHT</div><h2>Từ người lạ<br>đến người sống sót.</h2></div><p>Chỉ vài bước để bắt đầu. Trải nghiệm chơi tại chỗ hoạt động ngay trên thiết bị này.</p></div>
+  <div class="how-grid">
+    <article><span>01</span><div><h3>Tập hợp dân làng</h3><p>Nhập từ 5 đến 20 tên người chơi, chọn số Ma Sói và những vai đặc biệt muốn đưa vào ván.</p></div></article>
+    <article><span>02</span><div><h3>Chia vai bí mật</h3><p>Thiết bị lần lượt hiển thị vai cho từng người. Hãy đảm bảo những người khác không nhìn màn hình khi đến lượt.</p></div></article>
+    <article><span>03</span><div><h3>Điều phối đêm và ngày</h3><p>Quản trò ghi nhận hành động ban đêm, công bố kết quả phù hợp, rồi ghi phiếu kín trong giai đoạn bỏ phiếu.</p></div></article>
+    <article><span>04</span><div><h3>Tìm ra phe chiến thắng</h3><p>Ván chơi kết thúc khi một phe đạt điều kiện thắng. Bảng điều phối giữ lại nhật ký để rà soát diễn biến.</p></div></article>
+  </div>
+  <div class="inline-cta"><div><span class="eyebrow">YOUR STORY STARTS HERE</span><h3>Sẵn sàng bước vào ngôi làng?</h3><p>Tạo ván mới và bắt đầu chia vai ngay trên thiết bị này.</p></div><button class="button primary" id="startLocalFromSection">TẠO VÁN TẠI CHỖ ↗</button></div>
+</section>
+<section class="section settings-section" id="settings">
+  <div class="section-heading"><div><div class="eyebrow">GAME SETTINGS & STATUS</div><h2>Chuẩn bị cho<br>đêm dài nhất.</h2></div><p>Thông tin minh bạch về trải nghiệm hiện tại và trạng thái các tính năng.</p></div>
+  <div class="settings-grid">
+    <article><span class="settings-symbol">◈</span><h3>Đồ họa 3D</h3><p>Ngôi làng được dựng bằng Three.js với ánh trăng, sương mù, đèn lồng, nhân vật thủ tục và chuyển động môi trường. Hiệu năng tùy thiết bị.</p><small>ĐANG TÍCH HỢP</small></article>
+    <article><span class="settings-symbol">♫</span><h3>Âm thanh</h3><p>Âm thanh nền và hiệu ứng âm thanh chưa được tích hợp trong bản hiện tại. Không phát âm thanh giả lập khi chưa có tài nguyên âm thanh thực.</p><small>CHƯA TÍCH HỢP</small></article>
+    <article><span class="settings-symbol">⌘</span><h3>Chơi trực tuyến</h3><p>Trang phòng online có giao diện riêng. Chơi nhiều thiết bị thực tế phụ thuộc máy chủ realtime được triển khai và cấu hình.</p><button class="button" id="onlineFromSettings">KIỂM TRA PHÒNG ONLINE ↗</button></article>
+  </div>
 </section>
 </main>
-<footer class="footer compact-footer"><span>SHADOW VILLAGE · THE CURSED MOON</span><span>Chọn mục để tìm hiểu · Không cần cuộn trang dài</span></footer>
+
 <div class="modal-backdrop hidden" id="modesModal" role="dialog" aria-modal="true" aria-labelledby="modesTitle"><section class="modal compact-panel"><div class="modal-head"><div><div class="eyebrow">CHOOSE YOUR PATH</div><h2 id="modesTitle">Cách chơi</h2></div><button class="close" data-close="modesModal" aria-label="Đóng">✕</button></div><div class="info-list"><article><b>01 · Một thiết bị</b><p>Nhập tên 5–20 người. Mỗi người lần lượt xem vai bí mật rồi chuyền thiết bị. Quản trò dùng bảng điều phối để xử lý đêm, ngày và bỏ phiếu.</p><button class="button primary" id="startLocalFromModal">TẠO VÁN TẠI CHỖ ↗</button></article><article><b>02 · Nhiều thiết bị</b><p>Mỗi người chơi bằng điện thoại riêng trong cùng một phòng. Tính năng này cần máy chủ realtime được triển khai và cấu hình.</p><button class="button" id="onlineFromModal">MỞ PHÒNG TRỰC TUYẾN ↗</button></article></div></section></div>
 <div class="modal-backdrop hidden" id="rolesModal" role="dialog" aria-modal="true" aria-labelledby="rolesTitle"><section class="modal compact-panel"><div class="modal-head"><div><div class="eyebrow">THE ROLE CODEX</div><h2 id="rolesTitle">Nhân vật trong bóng tối</h2><p class="muted panel-intro">Chọn một vai để tìm hiểu năng lực và điều kiện chiến thắng.</p></div><button class="close" data-close="rolesModal" aria-label="Đóng">✕</button></div><div class="role-grid compact-role-grid" id="roleGrid"></div><div class="role-dossiers compact-dossiers" id="roleDossiers" aria-label="Chi tiết vai trò"></div></section></div>
 <div class="modal-backdrop hidden" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><section class="modal compact-panel"><div class="modal-head"><div><div class="eyebrow">THE VILLAGE CHRONICLE</div><h2 id="guideTitle">Luật chơi</h2></div><button class="close" data-close="guideModal" aria-label="Đóng">✕</button></div><div class="info-list"><article><b>01 · Ban đêm</b><p>Ma Sói chọn mục tiêu; Tiên Tri kiểm tra một người; Bảo Vệ che chở; Phù Thủy có thể cứu hoặc dùng độc. Thần Tình Yêu ghép đôi trong đêm đầu nếu có vai này.</p></article><article><b>02 · Bình minh</b><p>Quản trò áp dụng kết quả, cập nhật người còn sống và xử lý năng lực Thợ Săn khi cần. Không công khai thông tin bí mật chưa được phép tiết lộ.</p></article><article><b>03 · Thảo luận & bỏ phiếu</b><p>Người chơi lập luận, tìm mâu thuẫn và bỏ phiếu loại nghi phạm. Nếu hòa phiếu, luật mặc định không loại ai.</p></article><article><b>04 · Điều kiện thắng</b><p>Phe Dân thắng khi loại hết Ma Sói. Phe Sói thắng khi số Sói còn sống bằng hoặc vượt số người còn lại thuộc phe khác. Vai đặc biệt có quy tắc riêng.</p></article></div></section></div>
