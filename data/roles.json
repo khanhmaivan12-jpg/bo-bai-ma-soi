@@ -1,0 +1,218 @@
+[
+  {
+    "id": "villager",
+    "name": "Dân Làng",
+    "faction": "village",
+    "nightPriority": null,
+    "image": "assets/roles/villager.svg",
+    "description": "Không có kỹ năng đặc biệt vào ban đêm. Thảo luận và bỏ phiếu tìm ra phe Ma Sói vào ban ngày.",
+    "implemented": true
+  },
+  {
+    "id": "seer",
+    "name": "Tiên Tri",
+    "faction": "village",
+    "nightPriority": 2,
+    "image": "assets/roles/seer.svg",
+    "description": "Mỗi đêm thức dậy chọn 1 người chơi để soi phe hoặc vai trò.",
+    "implemented": true
+  },
+  {
+    "id": "bodyguard",
+    "name": "Bảo Vệ",
+    "faction": "village",
+    "nightPriority": 1,
+    "image": "assets/roles/protector.svg",
+    "description": "Mỗi đêm chọn 1 người để bảo vệ khỏi đòn tấn công của Ma Sói (không bảo vệ trùng 1 người 2 đêm liên tiếp).",
+    "implemented": true
+  },
+  {
+    "id": "witch",
+    "name": "Phù Thủy",
+    "faction": "village",
+    "nightPriority": 4,
+    "image": "assets/roles/witch.svg",
+    "description": "Sở hữu 1 bình cứu và 1 bình độc dùng được tối đa 1 lần mỗi loại trong suốt ván đấu.",
+    "implemented": true
+  },
+  {
+    "id": "hunter",
+    "name": "Thợ Săn",
+    "faction": "village",
+    "nightPriority": null,
+    "image": "assets/roles/hunter.svg",
+    "description": "Khi bị loại (do Sói cắn hoặc bị treo cổ), được quyền bắn kéo theo 1 người chơi khác.",
+    "implemented": true
+  },
+  {
+    "id": "cupid",
+    "name": "Cupid",
+    "faction": "village",
+    "nightPriority": 0,
+    "image": "assets/roles/cupid.svg",
+    "description": "Đêm đầu tiên chọn 2 người trở thành cặp đôi; nếu 1 người chết thì người kia cũng chết theo.",
+    "implemented": true
+  },
+  {
+    "id": "elder",
+    "name": "Già Làng",
+    "faction": "village",
+    "nightPriority": null,
+    "image": null,
+    "description": "Có thêm mạng bảo hộ khi bị Sói cắn lần đầu (tùy biến thể luật có thể mất năng lực nếu dân làng treo cổ nhầm).",
+    "implemented": false
+  },
+  {
+    "id": "half_wolf",
+    "name": "Bán Sói",
+    "faction": "village",
+    "nightPriority": null,
+    "image": null,
+    "description": "Mang dòng máu lai đặc biệt, có thể hiển thị kết quả soi đặc thù hoặc cơ chế biến đổi tùy luật chơi.",
+    "implemented": false
+  },
+  {
+    "id": "mayor",
+    "name": "Chủ Làng",
+    "faction": "village",
+    "nightPriority": null,
+    "image": null,
+    "description": "Có quyền lực biểu quyết đặc biệt hoặc phiếu bầu có trọng số cao hơn vào ban ngày.",
+    "implemented": false
+  },
+  {
+    "id": "little_girl",
+    "name": "Cô Bé",
+    "faction": "village",
+    "nightPriority": 3,
+    "image": null,
+    "description": "Có thể hé mắt quan sát vào ban đêm nhưng đối mặt rủi ro bị phát hiện nếu Sói để ý.",
+    "implemented": false
+  },
+  {
+    "id": "knight",
+    "name": "Hiệp Sĩ",
+    "faction": "village",
+    "nightPriority": null,
+    "image": null,
+    "description": "Chiến binh bảo vệ làng với khả năng phản kháng hoặc hỗ trợ phòng thủ tùy biến thể luật.",
+    "implemented": false
+  },
+  {
+    "id": "spirit_medium",
+    "name": "Thầy Đồng",
+    "faction": "village",
+    "nightPriority": 5,
+    "image": null,
+    "description": "Kết nối tâm linh để nắm bắt thông tin liên quan đến người đã bị loại hoặc linh hồn.",
+    "implemented": false
+  },
+  {
+    "id": "werewolf",
+    "name": "Ma Sói",
+    "faction": "werewolf",
+    "nightPriority": 3,
+    "image": "assets/roles/wolf.svg",
+    "description": "Thức dậy vào ban đêm cùng phe Sói để thống nhất chọn 1 mục tiêu tấn công.",
+    "implemented": true
+  },
+  {
+    "id": "alpha_wolf",
+    "name": "Sói Đầu Đàn",
+    "faction": "werewolf",
+    "nightPriority": 3,
+    "image": null,
+    "description": "Thủ lĩnh phe Sói, dẫn dắt việc chọn mục tiêu và có thêm quyền năng đặc biệt cho phe Sói.",
+    "implemented": false
+  },
+  {
+    "id": "wolf_seer",
+    "name": "Sói Tiên Tri",
+    "faction": "werewolf",
+    "nightPriority": 2,
+    "image": null,
+    "description": "Thành viên phe Sói có khả năng soi vai trò của người chơi khác vào ban đêm.",
+    "implemented": false
+  },
+  {
+    "id": "cursed_wolf",
+    "name": "Sói Nguyền",
+    "faction": "werewolf",
+    "nightPriority": 3,
+    "image": null,
+    "description": "Có khả năng nguyền hoặc biến đổi mục tiêu thay vì chỉ tấn công tiêu diệt thông thường.",
+    "implemented": false
+  },
+  {
+    "id": "wolf_cub",
+    "name": "Sói Con",
+    "faction": "werewolf",
+    "nightPriority": 3,
+    "image": null,
+    "description": "Nếu Sói Con bị loại, đêm tiếp theo phe Sói được quyền tấn công thêm mục tiêu.",
+    "implemented": false
+  },
+  {
+    "id": "shadow_wolf",
+    "name": "Sói Bóng Đêm",
+    "faction": "werewolf",
+    "nightPriority": 3,
+    "image": null,
+    "description": "Hoạt động bí ẩn trong bóng tối, gây khó khăn cho việc điều tra hoặc nhận diện của phe Dân.",
+    "implemented": false
+  },
+  {
+    "id": "tanner",
+    "name": "Kẻ Chán Đời",
+    "faction": "neutral",
+    "nightPriority": null,
+    "image": "assets/roles/idiot.svg",
+    "description": "Giành chiến thắng riêng nếu thuyết phục được dân làng bỏ phiếu treo cổ mình.",
+    "implemented": false
+  },
+  {
+    "id": "wild_child",
+    "name": "Kẻ Hoang Dã",
+    "faction": "neutral_dynamic",
+    "nightPriority": 0,
+    "image": null,
+    "description": "Đêm đầu chọn 1 thần tượng; nếu thần tượng bị loại, chuyển sang phe Ma Sói.",
+    "implemented": false
+  },
+  {
+    "id": "angel",
+    "name": "Thiên Thần",
+    "faction": "neutral_or_village",
+    "nightPriority": null,
+    "image": null,
+    "description": "Nhân vật mang yếu tố che chở, ban phước hoặc điều kiện thắng đặc thù theo cấu hình ván.",
+    "implemented": false
+  },
+  {
+    "id": "detective",
+    "name": "Thám Tử",
+    "faction": "village",
+    "nightPriority": 2,
+    "image": null,
+    "description": "Điều tra manh mối hoặc so sánh mối liên hệ giữa hai người chơi theo luật của phòng.",
+    "implemented": false
+  },
+  {
+    "id": "troublemaker",
+    "name": "Kẻ Gây Rối",
+    "faction": "neutral_or_village",
+    "nightPriority": null,
+    "image": null,
+    "description": "Tạo biến số, đánh lạc hướng hoặc xáo trộn nhịp thảo luận và bỏ phiếu trong ván.",
+    "implemented": false
+  },
+  {
+    "id": "reviver",
+    "name": "Người Hồi Sinh",
+    "faction": "village",
+    "nightPriority": 5,
+    "image": null,
+    "description": "Có khả năng đưa người chơi đã bị loại quay trở lại ván đấu theo điều kiện riêng.",
+    "implemented": false
+  }
+]
