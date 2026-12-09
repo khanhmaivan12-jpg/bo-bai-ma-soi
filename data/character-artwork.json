@@ -1,0 +1,22 @@
+{
+  "witch": "./assets/characters/phu-thuy.webp",
+  "seer": "./assets/characters/tien-tri.webp",
+  "bodyguard": "./assets/characters/bao-ve.webp",
+  "hunter": "./assets/characters/tho-san.webp",
+  "cupid": "./assets/characters/cupid.webp",
+  "elder": "./assets/characters/gia-lang.webp",
+  "half_wolf": "./assets/characters/ban-soi.webp",
+  "mayor": "./assets/characters/chu-lang.webp",
+  "little_girl": "./assets/characters/co-be.webp",
+  "knight": "./assets/characters/hiep-si.webp",
+  "spirit_medium": "./assets/characters/thay-dong.webp",
+  "werewolf": "./assets/characters/ma-soi.webp",
+  "alpha_wolf": "./assets/characters/soi-dau-dan.webp",
+  "villager": "./assets/characters/dan-lang.webp",
+  "troublemaker": "./assets/characters/ke-gay-roi.webp",
+  "shadow_wolf": "./assets/characters/soi-bong-dem.webp",
+  "wolf_cub": "./assets/characters/soi-con.webp",
+  "angel": "./assets/characters/thien-than.webp",
+  "reviver": "./assets/characters/nguoi-hoi-sinh.webp",
+  "detective": "./assets/characters/tham-tu.webp"
+}
